@@ -1,1234 +1,965 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team SAFEWAVE - Ultimate Women Safety & Emergency Command Center</title>
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#fff1f2',
-                            100: '#ffe4e6',
-                            400: '#fb7185',
-                            500: '#f43f5e',
-                            600: '#e11d48',
-                            700: '#be123c',
-                            900: '#881337',
-                        }
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'ping-slow': 'ping 2.5s cubic-bezier(0, 0, 0.2, 1) infinite',
-                        'spin-slow': 'spin 20s linear infinite',
-                        'float': 'float 5s ease-in-out infinite',
-                        'shimmer': 'shimmer 2.5s linear infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-12px)' },
-                        },
-                        shimmer: {
-                            '0%': { backgroundPosition: '-200% 0' },
-                            '100%': { backgroundPosition: '200% 0' }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team SAFEWAVE - Ultimate Women Safety & Emergency Command Center</title>
 
-    <!-- Google Fonts & Lucide Icons -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: {
+    colors: { brand: { 50:'#fff1f2',100:'#ffe4e6',400:'#fb7185',500:'#f43f5e',600:'#e11d48',700:'#be123c',900:'#881337' } },
+    animation: {
+      'pulse-slow':'pulse 3s cubic-bezier(0.4,0,0.6,1) infinite',
+      'ping-slow':'ping 2.5s cubic-bezier(0,0,0.2,1) infinite',
+      'spin-slow':'spin 20s linear infinite',
+      'float':'float 5s ease-in-out infinite',
+      'shimmer':'shimmer 2.5s linear infinite'
+    },
+    keyframes: {
+      float:{ '0%,100%':{transform:'translateY(0px)'}, '50%':{transform:'translateY(-12px)'} },
+      shimmer:{ '0%':{backgroundPosition:'-200% 0'}, '100%':{backgroundPosition:'200% 0'} }
+    }
+  } }
+}
+</script>
 
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #070a11;
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
 
-        /* Glassmorphism Styles */
-        .glass-card {
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-        }
+<style>
+body { font-family:'Inter',sans-serif; overflow-x:hidden; }
+.glass-card, .glass-panel { background:#fff; border:1px solid #d6dce4; }
+#radarCanvas { position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:0; pointer-events:none; }
 
-        .glass-panel {
-            background: rgba(26, 35, 50, 0.85);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .glow-box-brand {
-            box-shadow: 0 0 25px -5px rgba(244, 63, 94, 0.35);
-        }
-
-        .glow-box-emerald {
-            box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.25);
-        }
-
-        /* Animated Canvas Particles */
-        #radarCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0f172a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #f43f5e;
-        }
-    </style>
+/* ===== LIGHT THEME ===== */
+:root {
+  color-scheme: light;
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f0f2f5; --surface-3:#e6e9ee;
+  --line:#d6dce4; --ink:#1c2430; --ink-2:#364152; --ink-3:#5b6575;
+  --shadow:0 1px 2px rgba(16,24,40,.06), 0 6px 16px -8px rgba(16,24,40,.12);
+}
+body { background:var(--bg) !important; color:var(--ink) !important; }
+#radarCanvas { opacity:.3; }
+[class*="blur-["], [class*=" blur-"] { opacity:.18 !important; }
+.glass-card, .glass-panel { background:var(--surface) !important; border:1px solid var(--line) !important; box-shadow:var(--shadow) !important; -webkit-backdrop-filter:none; backdrop-filter:none; }
+.glow-box-brand, .glow-box-emerald { box-shadow:var(--shadow) !important; }
+[class*="bg-slate-950"], [class*="bg-slate-900"] { background-color:var(--surface-2) !important; }
+[class*="bg-slate-800"] { background-color:var(--surface-3) !important; }
+[class*="from-slate-9"] { background-image:none !important; background-color:var(--surface-2) !important; }
+.hover\:bg-slate-700:hover, .hover\:bg-slate-800:hover { background-color:#dbe0e7 !important; }
+.hover\:bg-white\/10:hover { background-color:var(--surface-2) !important; }
+input, select, textarea { background-color:var(--surface) !important; color:var(--ink) !important; }
+select option { background:#fff; color:var(--ink); }
+::placeholder { color:#8a93a3 !important; }
+.fixed.inset-0[class*="bg-slate-950"] { background-color:rgba(28,36,48,.45) !important; }
+#productPage, #selfDefencePage, #fakeCallModal { background-color:rgba(246,247,249,.98) !important; }
+[class*="border-slate-"], [class*="border-white"] { border-color:var(--line) !important; }
+.text-white { color:var(--ink) !important; }
+.hover\:text-white:hover { color:var(--ink) !important; }
+.text-slate-200, .text-slate-300 { color:var(--ink-2) !important; }
+.text-slate-400, .text-slate-500, .text-slate-600 { color:var(--ink-3) !important; }
+.text-brand-400, .text-brand-500 { color:#be123c !important; }
+.text-emerald-400, .text-emerald-500 { color:#047857 !important; }
+.text-amber-400, .text-amber-500 { color:#b45309 !important; }
+.text-sky-400 { color:#0369a1 !important; }
+.text-indigo-300, .text-indigo-400 { color:#4338ca !important; }
+.text-purple-400 { color:#7e22ce !important; }
+.text-blue-400 { color:#1d4ed8 !important; }
+.text-red-400 { color:#b91c1c !important; }
+[class*="from-brand-600"], [class*="from-red-600"], [class*="from-indigo-600"],
+[class*="bg-brand-600"], [class*="bg-red-600"], [class*="bg-emerald-600"] { color:#fff !important; }
+.group:hover [class*="group-hover:text-white"] { color:#fff !important; }
+h1[class*="bg-clip-text"] { background-image:linear-gradient(90deg,#1c2430,#9f1239) !important; }
+input[type="file"]::file-selector-button { color:#be123c !important; }
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:#eef0f4; }
+::-webkit-scrollbar-thumb { background:#c3cad5; border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background:#be123c; }
+</style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white relative">
 
-    <!-- INTERACTIVE RADAR CANVAS BACKGROUND -->
-    <canvas id="radarCanvas"></canvas>
+<canvas id="radarCanvas"></canvas>
 
-    <!-- AMBIENT BACKGROUND GLOW ORBS -->
-    <div class="fixed w-[500px] h-[500px] bg-brand-600/20 rounded-full blur-[120px] -top-32 -left-32 animate-pulse-slow pointer-events-none z-0"></div>
-    <div class="fixed w-[450px] h-[450px] bg-indigo-600/20 rounded-full blur-[120px] top-1/3 -right-32 animate-float pointer-events-none z-0"></div>
-    <div class="fixed w-[400px] h-[400px] bg-emerald-600/15 rounded-full blur-[100px] -bottom-20 left-1/3 animate-pulse-slow pointer-events-none z-0"></div>
+<div class="fixed w-[500px] h-[500px] bg-brand-600/20 rounded-full blur-[120px] -top-32 -left-32 animate-pulse-slow pointer-events-none z-0"></div>
+<div class="fixed w-[450px] h-[450px] bg-indigo-600/20 rounded-full blur-[120px] top-1/3 -right-32 animate-float pointer-events-none z-0"></div>
+<div class="fixed w-[400px] h-[400px] bg-emerald-600/15 rounded-full blur-[100px] -bottom-20 left-1/3 animate-pulse-slow pointer-events-none z-0"></div>
 
-    <!-- HEADER NAVIGATION BAR -->
-    <header class="sticky top-0 z-40 w-full glass-card border-b border-white/10 px-4 py-3 sm:px-8">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            
-            <!-- LOGO & BRANDING -->
-            <div class="flex items-center gap-3">
-                <div class="relative flex items-center justify-center">
-                    <span class="absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-75 animate-ping-slow"></span>
-                    <div class="relative w-11 h-11 rounded-full bg-gradient-to-tr from-brand-600 via-rose-500 to-amber-400 p-0.5 shadow-lg shadow-brand-500/40">
-                        <div class="w-full h-full bg-slate-950 rounded-full flex items-center justify-center text-brand-400">
-                            <i data-lucide="shield-alert" class="w-6 h-6 animate-pulse"></i>
-                        </div>
-                    </div>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-xl font-black tracking-wider bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent">
-                            SAFEWAVE
-                        </h1>
-                        <span class="px-2 py-0.5 text-[10px] font-extrabold bg-brand-500/20 text-brand-400 rounded-full border border-brand-500/40 uppercase tracking-widest flex items-center gap-1">
-                            <span class="w-1.5 h-1.5 rounded-full bg-brand-400 animate-ping"></span> COMMAND CENTER
-                        </span>
-                    </div>
-                    <p class="text-[11px] text-slate-400 font-medium flex items-center gap-1">
-                        Built by <span class="text-white font-semibold">Md Zihad</span>
-                        <span class="text-slate-600">•</span>
-                        <span class="text-emerald-400 flex items-center gap-0.5"><i data-lucide="wifi" class="w-3 h-3"></i> Network Ready</span>
-                    </p>
-                </div>
-            </div>
-
-            <!-- RIGHT HEADER STATUS & ACTIONS -->
-            <div class="flex items-center gap-3">
-                <!-- FAKE CALL TRIGGER SHORTCUT -->
-                <button onclick="triggerFakeCall()" class="hidden sm:flex items-center gap-2 bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/40 px-3 py-1.5 rounded-xl text-xs font-semibold transition active:scale-95">
-                    <i data-lucide="phone-incoming" class="w-4 h-4 text-indigo-400"></i> Fake Call Escape
-                </button>
-
-                <!-- FULLSCREEN TOGGLE BUTTON -->
-                <button onclick="toggleFullScreen()" class="flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-white/10 px-3 py-1.5 rounded-xl text-xs font-semibold transition active:scale-95 shadow-md">
-                    <i data-lucide="maximize" class="w-4 h-4 text-sky-400"></i> <span id="fullScreenBtnText" class="hidden md:inline">Full Screen</span>
-                </button>
-
-                <!-- BANGLADESH EMERGENCY FLAG BADGE -->
-                <div class="hidden md:flex items-center gap-2.5 bg-slate-900/90 border border-slate-700/80 px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow-inner">
-                    <span class="w-4 h-4 rounded-full bg-emerald-600 flex items-center justify-center overflow-hidden relative shadow-sm">
-                        <span class="w-2.5 h-2.5 rounded-full bg-red-600 absolute"></span>
-                    </span>
-                    <span class="text-slate-200 font-mono text-[11px]">BD National Safety Net</span>
-                </div>
-
-                <!-- QUICK TRIGGER PANIC ALARM BUTTON -->
-                <button onclick="triggerPanicSiren()" class="flex items-center gap-2 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white px-3.5 py-2 rounded-xl font-bold text-xs shadow-lg shadow-red-600/30 transition active:scale-95 border border-red-400/30">
-                    <i data-lucide="siren" class="w-4 h-4 animate-bounce"></i> PANIC ALARM
-                </button>
-
-                <!-- MORE MENU TRIGGER BUTTON -->
-                <button onclick="toggleMenu()" class="w-10 h-10 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 flex items-center justify-center border border-white/10 transition active:scale-95 shadow-md">
-                    <i data-lucide="grid" class="w-5 h-5"></i>
-                </button>
-            </div>
+<!-- HEADER -->
+<header class="sticky top-0 z-40 w-full glass-card border-b border-white/10 px-4 py-3 sm:px-8">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="relative flex items-center justify-center">
+        <span class="absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-75 animate-ping-slow"></span>
+        <div class="relative w-11 h-11 rounded-full bg-gradient-to-tr from-brand-600 via-rose-500 to-amber-400 p-0.5 shadow-lg shadow-brand-500/40">
+          <div class="w-full h-full bg-slate-950 rounded-full flex items-center justify-center text-brand-400">
+            <i data-lucide="shield-alert" class="w-6 h-6 animate-pulse"></i>
+          </div>
         </div>
-
-        <!-- DROPDOWN NAVIGATION MENU -->
-        <div id="menuBox" class="hidden absolute right-4 sm:right-8 top-16 w-72 glass-panel rounded-2xl shadow-2xl border border-slate-700 p-2.5 z-50 animate-in fade-in zoom-in-95 duration-150">
-            <nav class="space-y-1">
-                <a href="#" onclick="toggleMenu()" class="flex items-center gap-3 px-3.5 py-2.5 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 rounded-xl transition">
-                    <i data-lucide="layout-dashboard" class="w-4 h-4 text-brand-400"></i> Command Dashboard
-                </a>
-                <a href="#" onclick="triggerFakeCall(); toggleMenu();" class="flex items-center gap-3 px-3.5 py-2.5 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 rounded-xl transition">
-                    <i data-lucide="phone-incoming" class="w-4 h-4 text-indigo-400"></i> Simulate Fake Escape Call
-                </a>
-                <a href="#" onclick="openSelfDefence(); toggleMenu();" class="flex items-center gap-3 px-3.5 py-2.5 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 rounded-xl transition">
-                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> Safety Protocols & Guidelines
-                </a>
-                <a href="#" onclick="openProduct(); toggleMenu();" class="flex items-center gap-3 px-3.5 py-2.5 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 rounded-xl transition">
-                    <i data-lucide="shopping-bag" class="w-4 h-4 text-amber-400"></i> Safety Hardware Store
-                </a>
-                <a href="#" onclick="toggleHelp(); toggleMenu();" class="flex items-center gap-3 px-3.5 py-2.5 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 rounded-xl transition">
-                    <i data-lucide="help-circle" class="w-4 h-4 text-sky-400"></i> Platform Help Manual
-                </a>
-            </nav>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-xl font-black tracking-wider bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent">SAFEWAVE</h1>
+          <span class="px-2 py-0.5 text-[10px] font-extrabold bg-brand-500/20 text-brand-400 rounded-full border border-brand-500/40 uppercase tracking-widest flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-400 animate-ping"></span> COMMAND CENTER
+          </span>
         </div>
-
-        <!-- POPUP HELP BOX -->
-        <div id="helpBox" class="hidden absolute right-4 sm:right-8 top-16 w-80 glass-panel rounded-2xl shadow-2xl border border-slate-700 p-4 z-50 text-xs text-slate-300 space-y-2.5">
-            <div class="flex items-center justify-between pb-2 border-b border-slate-700">
-                <h4 class="font-bold text-white flex items-center gap-2">
-                    <i data-lucide="info" class="w-4 h-4 text-sky-400"></i> SAFEWAVE Help Guide
-                </h4>
-                <button onclick="toggleHelp()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
-            </div>
-            <p>1. Enter designated 5-digit passcode (<code class="text-brand-400 bg-slate-900 px-1 rounded">12345</code> or <code class="text-brand-400 bg-slate-900 px-1 rounded">01320029</code>) to access medical profile.</p>
-            <p>2. Direct dial Police or Fire Service through nationwide division search.</p>
-            <p>3. Use Panic Alarm button for loud warning siren.</p>
-            <p>4. Trigger Fake Incoming Call when feeling unsafe in rides or public transport.</p>
-        </div>
-    </header>
-
-    <!-- FULL DASHBOARD CONTENT GRID -->
-    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-        <!-- LEFT SIDEBAR: LIVE MONITORING & PANIC WIDGETS (3 COLUMNS) -->
-        <div class="lg:col-span-3 space-y-5 order-2 lg:order-1">
-            
-            <!-- LIVE GPS LOCATION CARD -->
-            <div class="glass-card rounded-3xl p-5 space-y-3.5 border border-slate-800">
-                <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
-                    <span class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                        <i data-lucide="map-pin" class="w-4 h-4 text-brand-500 animate-pulse"></i> GPS Signal Active
-                    </span>
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                </div>
-
-                <div class="space-y-2 text-xs">
-                    <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800/80 space-y-1 font-mono">
-                        <div class="text-[11px] text-slate-400 flex justify-between">
-                            <span>Status:</span> <span class="text-emerald-400 font-bold">LOCKED & TRACKED</span>
-                        </div>
-                        <div class="text-[11px] text-slate-400 flex justify-between">
-                            <span>Lat/Lng:</span> <span class="text-slate-200">23.8103° N, 90.4125° E</span>
-                        </div>
-                        <div class="text-[11px] text-slate-400 flex justify-between">
-                            <span>Location:</span> <span class="text-white font-sans font-semibold">Dhaka / Kushtia Division</span>
-                        </div>
-                    </div>
-                </div>
-
-                <button onclick="shareLiveLocation()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-xs transition border border-slate-700 flex items-center justify-center gap-2">
-                    <i data-lucide="share-2" class="w-3.5 h-3.5 text-sky-400"></i> Share Live GPS Coordinates
-                </button>
-            </div>
-
-            <!-- FAKE CALL SIMULATOR WIDGET CARD -->
-            <div class="glass-card rounded-3xl p-5 space-y-3 border border-indigo-500/30">
-                <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
-                    <span class="text-xs font-bold text-indigo-300 uppercase tracking-wider flex items-center gap-2">
-                        <i data-lucide="phone-incoming" class="w-4 h-4 text-indigo-400"></i> Emergency Fake Call
-                    </span>
-                    <span class="text-[10px] bg-indigo-500/20 text-indigo-300 font-extrabold px-2 py-0.5 rounded-full border border-indigo-500/30">TACTIC</span>
-                </div>
-
-                <p class="text-[11px] text-slate-300 leading-relaxed">
-                    Simulate an urgent incoming call from "Father" to escape uncomfortable or dangerous situations safely.
-                </p>
-
-                <button onclick="triggerFakeCall()" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2">
-                    <i data-lucide="phone" class="w-4 h-4 animate-bounce"></i> Trigger Fake Incoming Call
-                </button>
-            </div>
-
-            <!-- LIVE SYSTEM TIME & THREAT ALERT FEED -->
-            <div class="glass-card rounded-3xl p-5 space-y-3 border border-slate-800">
-                <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
-                    <span class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                        <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i> System Time
-                    </span>
-                    <span id="liveClock" class="font-mono text-xs text-amber-400 font-bold">00:00:00 AM</span>
-                </div>
-
-                <div class="p-3 bg-brand-950/30 border border-brand-500/20 rounded-2xl space-y-1.5">
-                    <div class="flex items-center gap-1.5 text-brand-400 text-xs font-bold">
-                        <i data-lucide="shield-alert" class="w-4 h-4"></i> Active Protection Protocol
-                    </div>
-                    <p class="text-[11px] text-slate-300 leading-relaxed">
-                        Women emergency services, 999 hotline & police cyber desk integration active nationwide.
-                    </p>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- CENTER MAIN COLUMN: PASSCODE LOCKER & PROFILE CARD (6 COLUMNS) -->
-        <div class="lg:col-span-6 space-y-6 order-1 lg:order-2">
-            
-            <!-- NATIONAL EMERGENCY HOTLINES HEADER GRID -->
-            <div class="grid grid-cols-3 gap-3">
-                <a href="tel:999" class="glass-card hover:bg-brand-500/20 border-brand-500/30 p-3.5 rounded-2xl flex flex-col items-center text-center transition group active:scale-95 glow-box-brand">
-                    <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center mb-1.5 group-hover:bg-brand-500 group-hover:text-white transition">
-                        <i data-lucide="phone-call" class="w-5 h-5"></i>
-                    </div>
-                    <span class="text-sm font-black text-white">999</span>
-                    <span class="text-[9px] text-slate-400 uppercase tracking-tighter font-semibold">National SOS</span>
-                </a>
-
-                <a href="tel:109" class="glass-card hover:bg-purple-500/20 border-purple-500/30 p-3.5 rounded-2xl flex flex-col items-center text-center transition group active:scale-95">
-                    <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-1.5 group-hover:bg-purple-500 group-hover:text-white transition">
-                        <i data-lucide="heart-handshake" class="w-5 h-5"></i>
-                    </div>
-                    <span class="text-sm font-black text-white">109 / 10924</span>
-                    <span class="text-[9px] text-slate-400 uppercase tracking-tighter font-semibold">Women Safety</span>
-                </a>
-
-                <a href="tel:01769690033" class="glass-card hover:bg-sky-500/20 border-sky-500/30 p-3.5 rounded-2xl flex flex-col items-center text-center transition group active:scale-95">
-                    <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-1.5 group-hover:bg-sky-500 group-hover:text-white transition">
-                        <i data-lucide="lock" class="w-5 h-5"></i>
-                    </div>
-                    <span class="text-xs font-black text-white mt-1">Cyber Support</span>
-                    <span class="text-[9px] text-slate-400 uppercase tracking-tighter font-semibold">Police Cyber</span>
-                </a>
-            </div>
-
-            <!-- MAIN SECURE LOCKER CARD -->
-            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/15 shadow-2xl text-center space-y-6 relative overflow-hidden">
-                <div class="absolute -top-16 -right-16 w-40 h-40 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute -bottom-16 -left-16 w-40 h-40 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
-
-                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-600 to-rose-400 shadow-xl shadow-brand-500/30 text-white mb-1">
-                    <i data-lucide="key-round" class="w-8 h-8"></i>
-                </div>
-
-                <div>
-                    <h2 class="text-2xl font-black text-white tracking-tight">Secure Profile Locker</h2>
-                    <p class="text-xs text-slate-400 mt-1">Enter emergency passcode to access guardian & medical contact records</p>
-                </div>
-
-                <div class="space-y-3.5 max-w-md mx-auto">
-                    <div class="relative">
-                        <input type="password" id="codeInput" placeholder="Enter Passcode (e.g. 12345)..." 
-                            class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-brand-500 text-white placeholder-slate-500 text-center text-lg tracking-widest py-4 px-4 rounded-2xl outline-none transition shadow-inner font-mono">
-                    </div>
-
-                    <button onclick="checkCode()" class="w-full bg-gradient-to-r from-brand-600 via-rose-500 to-brand-500 hover:from-brand-500 hover:to-rose-400 text-white font-extrabold py-4 px-4 rounded-2xl transition shadow-xl shadow-brand-600/35 active:scale-[0.99] flex items-center justify-center gap-2 text-sm uppercase tracking-wider">
-                        <i data-lucide="unlock" class="w-5 h-5"></i> Unlock Medical Profile
-                    </button>
-                </div>
-
-                <div class="pt-4 border-t border-slate-800 space-y-3">
-                    <p class="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Rapid Response Dispatch</p>
-                    
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        <button onclick="showPoliceModal()" class="bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 rounded-xl py-3 px-3 text-xs font-semibold transition flex items-center justify-center gap-2">
-                            <i data-lucide="shield" class="w-4 h-4 text-blue-400"></i> Police Station
-                        </button>
-
-                        <button onclick="showFireModal()" class="bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 rounded-xl py-3 px-3 text-xs font-semibold transition flex items-center justify-center gap-2">
-                            <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i> Fire Service
-                        </button>
-
-                        <button onclick="showComplainModal()" class="bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 rounded-xl py-3 px-3 text-xs font-semibold transition flex items-center justify-center gap-2">
-                            <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i> Submit Alert
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- UNLOCKED USER PROFILE CARD (HIDDEN UNTIL UNLOCKED) -->
-            <div id="details" class="hidden w-full glass-panel rounded-3xl p-6 border border-emerald-500/50 shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200 glow-box-emerald">
-                <div class="flex justify-between items-center pb-3 border-b border-slate-800">
-                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-2">
-                        <i data-lucide="check-circle-2" class="w-4 h-4"></i> Profile Lock Cleared
-                    </span>
-                    <button onclick="closeProfile()" class="text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
-                </div>
-
-                <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-                    <img id="profileImg" src="" alt="Profile Image" class="w-28 h-28 rounded-2xl border-4 border-slate-800 shadow-xl object-cover">
-                    <div class="space-y-1">
-                        <h3 id="profileName" class="text-xl font-black text-white"></h3>
-                        <span id="blood" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-red-500/20 text-red-400 border border-red-500/40"></span>
-                        <p class="text-xs text-slate-400">Status: Verified SAFEWAVE Holder</p>
-                    </div>
-                </div>
-
-                <div class="space-y-2.5 text-xs text-slate-300 bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
-                    <div class="flex justify-between py-1 border-b border-slate-800"><span class="text-slate-500 font-medium">Personal Phone:</span> <span id="phone" class="font-bold text-white font-mono"></span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-800"><span class="text-slate-500 font-medium">Father / Guardian:</span> <span id="father" class="font-bold text-white"></span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-800"><span class="text-slate-500 font-medium">Guardian Contact:</span> <span id="fphone" class="font-bold text-emerald-400 font-mono"></span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-800"><span class="text-slate-500 font-medium">Address:</span> <span id="address" class="font-semibold text-white"></span></div>
-                    <div class="flex justify-between py-1"><span class="text-slate-500 font-medium">Emergency Email:</span> <span id="email" class="font-semibold text-white"></span></div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- RIGHT SIDEBAR: DANGER & DEFENSE VECTOR VISUAL (3 COLUMNS) -->
-        <div class="lg:col-span-3 space-y-5 order-3">
-            
-            <!-- Dynamic Safety Awareness Artwork Panel with Mode Toggle -->
-            <div class="glass-card rounded-3xl p-5 space-y-3.5 border border-slate-800 relative overflow-hidden group">
-                <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
-                    <span id="artTitle" class="text-xs font-bold text-brand-400 uppercase tracking-wider flex items-center gap-2">
-                        <i data-lucide="shield-alert" class="w-4 h-4 text-brand-500 animate-pulse"></i> Danger Alert Scene
-                    </span>
-                    <button onclick="toggleVisualScene()" class="text-[10px] bg-brand-500/20 text-brand-400 font-extrabold px-2 py-0.5 rounded-full border border-brand-500/30 hover:bg-brand-500/40 transition">
-                        TOGGLE MODE
-                    </button>
-                </div>
-
-                <!-- Animated Safety Vector Illustration Container -->
-                <div class="relative w-full h-48 bg-slate-950/90 rounded-2xl border border-slate-800/80 overflow-hidden flex items-center justify-center p-3">
-                    <div id="artAura" class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-slate-950/60 to-transparent z-0"></div>
-                    <div class="absolute w-28 h-28 bg-brand-600/30 rounded-full blur-2xl animate-ping-slow pointer-events-none"></div>
-
-                    <!-- SVG Vector Art: Dynamic Scene -->
-                    <svg id="safetySvg" class="w-full h-full relative z-10 animate-float" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Default Scene: Distress & Threat Alert -->
-                        <path d="M20 40 Q40 20 60 50 T30 90" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.5" class="animate-pulse" />
-                        <path d="M180 30 Q160 10 140 40 T170 80" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.5" class="animate-pulse" />
-                        <circle cx="100" cy="65" r="28" fill="#1e293b" stroke="#f43f5e" stroke-width="2" />
-                        <path d="M72 65 Q70 35 100 35 Q130 35 128 65 Q125 90 98 90 Q74 90 72 65 Z" fill="#0f172a" />
-                        <ellipse cx="88" cy="62" rx="3.5" ry="5" fill="#38bdf8" class="animate-pulse" />
-                        <ellipse cx="112" cy="62" rx="3.5" ry="5" fill="#38bdf8" class="animate-pulse" />
-                        <rect x="80" y="76" width="40" height="7" rx="3.5" fill="#e11d48" opacity="0.9" />
-                        <path d="M100 10 L140 32 V70 Q100 120 100 145 Q100 120 60 70 V32 Z" fill="url(#shieldGlow)" stroke="#fb7185" stroke-width="2.5" opacity="0.85" />
-                        <defs>
-                            <linearGradient id="shieldGlow" x1="60" y1="10" x2="140" y2="145" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#f43f5e" stop-opacity="0.3"/>
-                                <stop offset="1" stop-color="#38bdf8" stop-opacity="0.1"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
-
-                    <div id="artCaption" class="absolute bottom-2 left-2 right-2 text-center bg-slate-950/90 backdrop-blur-md border border-slate-800 py-1 px-2 rounded-xl text-[10px] text-slate-300 font-medium">
-                        <span class="text-brand-400 font-bold">Threat Alert:</span> Stand Strong & Sound Alarm
-                    </div>
-                </div>
-            </div>
-
-            <!-- QUICK SAFETY PROTOCOL SHORTCUTS -->
-            <div class="glass-card rounded-3xl p-5 space-y-3.5 border border-slate-800">
-                <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
-                    <span class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                        <i data-lucide="book-open" class="w-4 h-4 text-emerald-400"></i> Safety Protocols
-                    </span>
-                    <button onclick="openSelfDefence()" class="text-[11px] text-emerald-400 hover:underline font-semibold">View All</button>
-                </div>
-
-                <div class="space-y-2 text-xs">
-                    <div onclick="openSelfDefence()" class="p-3 bg-slate-900/80 hover:bg-slate-800/90 rounded-2xl border border-slate-800 cursor-pointer transition space-y-1">
-                        <div class="font-bold text-amber-400 flex items-center gap-1.5">
-                            <i data-lucide="zap" class="w-3.5 h-3.5"></i> Physical Counter Strikes
-                        </div>
-                        <p class="text-[11px] text-slate-400 line-clamp-2">Target eyes, throat, nose & groin to neutralize threats and escape.</p>
-                    </div>
-
-                    <div onclick="openSelfDefence()" class="p-3 bg-slate-900/80 hover:bg-slate-800/90 rounded-2xl border border-slate-800 cursor-pointer transition space-y-1">
-                        <div class="font-bold text-sky-400 flex items-center gap-1.5">
-                            <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Ride Sharing Rules
-                        </div>
-                        <p class="text-[11px] text-slate-400 line-clamp-2">Share live GPS coordinates and use Fake Call trigger during commutes.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- HARDWARE STORE HIGHLIGHT CARD -->
-            <div class="glass-card rounded-3xl p-5 space-y-3 border border-slate-800">
-                <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
-                    <span class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                        <i data-lucide="shopping-bag" class="w-4 h-4 text-amber-400"></i> Safety Store
-                    </span>
-                    <button onclick="openProduct()" class="text-[11px] text-amber-400 hover:underline font-semibold">Store</button>
-                </div>
-
-                <div class="p-3 bg-gradient-to-br from-slate-900 to-slate-950 rounded-2xl border border-slate-800 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0">
-                        <i data-lucide="volume-2" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h5 class="text-xs font-bold text-white">130dB Personal Siren</h5>
-                        <p class="text-[10px] text-slate-400">High sound output alarm</p>
-                    </div>
-                </div>
-
-                <button onclick="openProduct()" class="w-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 font-bold py-2.5 rounded-xl text-xs transition border border-amber-500/30">
-                    Browse Emergency Gear
-                </button>
-            </div>
-
-        </div>
-
-    </main>
-
-    <!-- FOOTER COPYRIGHT -->
-    <footer class="w-full text-center py-4 border-t border-white/5 text-[11px] text-slate-500 font-medium relative z-10 bg-slate-950/80 backdrop-blur-md">
-        Team SAFEWAVE Women Protection Platform &copy; 2026. All Rights Reserved. Emergency Dispatch Online.
-    </footer>
-
-    <!-- MODAL DIALOGS -->
-
-    <!-- FAKE CALL INCOMING MODAL SIMULATOR -->
-    <div id="fakeCallModal" class="hidden fixed inset-0 bg-slate-950/95 backdrop-blur-2xl z-50 flex items-center justify-center p-6 animate-in zoom-in-95 duration-200">
-        <div class="w-full max-w-xs text-center space-y-8">
-            <div class="space-y-3">
-                <div class="relative w-24 h-24 mx-auto">
-                    <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 animate-ping"></span>
-                    <div class="relative w-24 h-24 rounded-full bg-slate-800 border-2 border-emerald-500 flex items-center justify-center text-white text-3xl font-bold shadow-2xl">
-                        <i data-lucide="user" class="w-12 h-12 text-emerald-400"></i>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-2xl font-black text-white">Father (Emergency)</h3>
-                    <p class="text-xs text-emerald-400 font-mono animate-pulse">Incoming Urgent Call...</p>
-                </div>
-            </div>
-
-            <div class="flex items-center justify-around pt-6">
-                <button onclick="declineFakeCall()" class="w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg shadow-red-600/40 active:scale-95 transition">
-                    <i data-lucide="phone-off" class="w-7 h-7"></i>
-                </button>
-                <button onclick="acceptFakeCall()" class="w-16 h-16 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-600/40 active:scale-95 transition">
-                    <i data-lucide="phone" class="w-7 h-7"></i>
-                </button>
-            </div>
-        </div>
+        <p class="text-[11px] text-slate-400 font-medium flex items-center gap-1">
+          Built by <span class="text-white font-semibold">Md Zihad</span>
+          <span class="text-slate-600">•</span>
+          <span class="text-emerald-400 flex items-center gap-0.5"><i data-lucide="wifi" class="w-3 h-3"></i> Network Ready</span>
+        </p>
+      </div>
     </div>
 
-    <!-- POLICE DIRECTORY MODAL -->
-    <div id="policeModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
-        <div class="glass-panel w-full max-w-md rounded-3xl p-6 border border-slate-700 shadow-2xl relative space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-                <div class="flex items-center gap-2">
-                    <div class="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center">
-                        <i data-lucide="shield" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="font-bold text-white text-base">Police Station Directory</h3>
-                </div>
-                <button onclick="closeModal('policeModal')" class="text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
+    <div class="flex items-center gap-3">
+      <button onclick="triggerFakeCall()" class="hidden sm:flex items-center gap-2 bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/40 px-3 py-1.5 rounded-xl text-xs font-semibold transition active:scale-95">
+        <i data-lucide="phone-incoming" class="w-4 h-4 text-indigo-400"></i> Fake Call Escape
+      </button>
+      <button onclick="toggleFullScreen()" class="flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-white/10 px-3 py-1.5 rounded-xl text-xs font-semibold transition active:scale-95 shadow-md">
+        <i data-lucide="maximize" class="w-4 h-4 text-sky-400"></i> <span id="fullScreenBtnText" class="hidden md:inline">Full Screen</span>
+      </button>
+      <div class="hidden md:flex items-center gap-2.5 bg-slate-900/90 border border-slate-700/80 px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow-inner">
+        <span class="w-4 h-4 rounded-full bg-emerald-600 flex items-center justify-center overflow-hidden relative shadow-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-600 absolute"></span>
+        </span>
+        <span class="text-slate-200 font-mono text-[11px]">BD National Safety Net</span>
+      </div>
+      <button onclick="triggerPanicSiren()" class="flex items-center gap-2 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white px-3.5 py-2 rounded-xl font-bold text-xs shadow-lg shadow-red-600/30 transition active:scale-95 border border-red-400/30">
+        <i data-lucide="siren" class="w-4 h-4 animate-bounce"></i> PANIC ALARM
+      </button>
+      <button onclick="toggleMenu()" class="w-10 h-10 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 flex items-center justify-center border border-white/10 transition active:scale-95 shadow-md">
+        <i data-lucide="grid" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </div>
 
-            <div class="space-y-3">
-                <div>
-                    <label class="text-xs text-slate-400 font-medium block mb-1">Select Division</label>
-                    <select id="divisionSelect" onchange="loadDistricts()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white outline-none focus:border-brand-500">
-                        <option value="">Select Division</option>
-                        <option value="Dhaka">Dhaka</option>
-                        <option value="Khulna">Khulna</option>
-                        <option value="Rajshahi">Rajshahi</option>
-                        <option value="Chattogram">Chattogram</option>
-                        <option value="Rangpur">Rangpur</option>
-                        <option value="Barisal">Barisal</option>
-                        <option value="Sylhet">Sylhet</option>
-                        <option value="Mymensingh">Mymensingh</option>
-                    </select>
-                </div>
+  <div id="menuBox" class="hidden absolute right-4 sm:right-8 top-16 w-72 glass-panel rounded-2xl shadow-2xl border border-slate-700 p-2.5 z-50">
+    <nav class="space-y-1">
+      <a href="#" onclick="toggleMenu()" class="flex items-center gap-3 px-3.5 py-2.5 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 rounded-xl transition">
+        <i data-lucide="layout-dashboard" class="w-4 h-4 text-brand-400"></i> Command Dashboard
+      </a>
+      <a href="#" onclick="triggerFakeCall(); toggleMenu();" class="flex items-center gap-3 px-3.5 py-2.5 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 rounded-xl transition">
+        <i data-lucide="phone-incoming" class="w-4 h-4 text-indigo-400"></i> Simulate Fake Escape Call
+      </a>
+      <a href="#" onclick="openSelfDefence(); toggleMenu();" class="flex items-center gap-3 px-3.5 py-2.5 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 rounded-xl transition">
+        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> Safety Protocols & Guidelines
+      </a>
+      <a href="#" onclick="openProduct(); toggleMenu();" class="flex items-center gap-3 px-3.5 py-2.5 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 rounded-xl transition">
+        <i data-lucide="shopping-bag" class="w-4 h-4 text-amber-400"></i> Safety Hardware Store
+      </a>
+      <a href="#" onclick="toggleHelp(); toggleMenu();" class="flex items-center gap-3 px-3.5 py-2.5 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 rounded-xl transition">
+        <i data-lucide="help-circle" class="w-4 h-4 text-sky-400"></i> Platform Help Manual
+      </a>
+    </nav>
+  </div>
 
-                <div>
-                    <label class="text-xs text-slate-400 font-medium block mb-1">Select District</label>
-                    <select id="districtSelect" onchange="loadStations()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white outline-none focus:border-brand-500">
-                        <option value="">Select District</option>
-                    </select>
-                </div>
-            </div>
+  <div id="helpBox" class="hidden absolute right-4 sm:right-8 top-16 w-80 glass-panel rounded-2xl shadow-2xl border border-slate-700 p-4 z-50 text-xs text-slate-300 space-y-2.5">
+    <div class="flex items-center justify-between pb-2 border-b border-slate-700">
+      <h4 class="font-bold text-white flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-sky-400"></i> SAFEWAVE Help Guide</h4>
+      <button onclick="toggleHelp()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <p>1. Enter designated 5-digit passcode (<code class="text-brand-400 bg-slate-900 px-1 rounded">12345</code> or <code class="text-brand-400 bg-slate-900 px-1 rounded">01320029</code>) to access medical profile.</p>
+    <p>2. Direct dial Police or Fire Service through nationwide division search.</p>
+    <p>3. Use Panic Alarm button for loud warning siren.</p>
+    <p>4. Trigger Fake Incoming Call when feeling unsafe in rides or public transport.</p>
+  </div>
+</header>
 
-            <div id="stationList" class="max-h-52 overflow-y-auto space-y-2 pr-1 pt-2">
-                <div class="text-center py-6 text-slate-500 text-xs">Select Division & District to view stations.</div>
-            </div>
+<!-- MAIN GRID -->
+<main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            <button onclick="closeModal('policeModal')" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-medium py-2.5 rounded-xl transition text-xs">
-                Close Directory
-            </button>
+  <!-- LEFT -->
+  <div class="lg:col-span-3 space-y-5 order-2 lg:order-1">
+
+    <div class="glass-card rounded-3xl p-5 space-y-3.5 border border-slate-800">
+      <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
+        <span class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+          <i data-lucide="map-pin" class="w-4 h-4 text-brand-500 animate-pulse"></i> GPS Signal Active
+        </span>
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800/80 space-y-1 font-mono">
+          <div class="text-[11px] text-slate-400 flex justify-between"><span>Status:</span> <span class="text-emerald-400 font-bold">LOCKED & TRACKED</span></div>
+          <div class="text-[11px] text-slate-400 flex justify-between"><span>Lat/Lng:</span> <span class="text-slate-200">23.8103° N, 90.4125° E</span></div>
+          <div class="text-[11px] text-slate-400 flex justify-between"><span>Location:</span> <span class="text-white font-sans font-semibold">Dhaka / Kushtia Division</span></div>
         </div>
+      </div>
+      <button onclick="shareLiveLocation()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-xs transition border border-slate-700 flex items-center justify-center gap-2">
+        <i data-lucide="share-2" class="w-3.5 h-3.5 text-sky-400"></i> Share Live GPS Coordinates
+      </button>
     </div>
 
-    <!-- FIRE SERVICE MODAL -->
-    <div id="fireModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
-        <div class="glass-panel w-full max-w-md rounded-3xl p-6 border border-slate-700 shadow-2xl relative space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-                <div class="flex items-center gap-2">
-                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
-                        <i data-lucide="flame" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="font-bold text-white text-base">Fire Service Stations</h3>
-                </div>
-                <button onclick="closeModal('fireModal')" class="text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-
-            <div class="space-y-3">
-                <div>
-                    <label class="text-xs text-slate-400 font-medium block mb-1">Select Division</label>
-                    <select id="fireDivisionSelect" onchange="loadFireDistricts()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white outline-none focus:border-amber-500">
-                        <option value="">Select Division</option>
-                        <option value="Dhaka">Dhaka</option>
-                        <option value="Khulna">Khulna</option>
-                        <option value="Rajshahi">Rajshahi</option>
-                        <option value="Chattogram">Chattogram</option>
-                        <option value="Rangpur">Rangpur</option>
-                        <option value="Barisal">Barisal</option>
-                        <option value="Sylhet">Sylhet</option>
-                        <option value="Mymensingh">Mymensingh</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="text-xs text-slate-400 font-medium block mb-1">Select District</label>
-                    <select id="fireDistrictSelect" onchange="loadFireStations()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white outline-none focus:border-amber-500">
-                        <option value="">Select District</option>
-                    </select>
-                </div>
-            </div>
-
-            <div id="fireStationList" class="max-h-52 overflow-y-auto space-y-2 pr-1 pt-2">
-                <div class="text-center py-6 text-slate-500 text-xs">Select Division & District to view stations.</div>
-            </div>
-
-            <button onclick="closeModal('fireModal')" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-medium py-2.5 rounded-xl transition text-xs">
-                Close Directory
-            </button>
-        </div>
+    <div class="glass-card rounded-3xl p-5 space-y-3 border border-indigo-500/30">
+      <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
+        <span class="text-xs font-bold text-indigo-300 uppercase tracking-wider flex items-center gap-2">
+          <i data-lucide="phone-incoming" class="w-4 h-4 text-indigo-400"></i> Emergency Fake Call
+        </span>
+        <span class="text-[10px] bg-indigo-500/20 text-indigo-300 font-extrabold px-2 py-0.5 rounded-full border border-indigo-500/30">TACTIC</span>
+      </div>
+      <p class="text-[11px] text-slate-300 leading-relaxed">Simulate an urgent incoming call from "Father" to escape uncomfortable or dangerous situations safely.</p>
+      <button onclick="triggerFakeCall()" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2">
+        <i data-lucide="phone" class="w-4 h-4 animate-bounce"></i> Trigger Fake Incoming Call
+      </button>
     </div>
 
-    <!-- COMPLAIN ONLINE MODAL -->
-    <div id="complainModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
-        <div class="glass-panel w-full max-w-md rounded-3xl p-6 border border-slate-700 shadow-2xl relative">
-            <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-                <div class="flex items-center gap-2">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                        <i data-lucide="file-text" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="font-bold text-white text-base">Submit Online Complaint</h3>
-                </div>
-                <button onclick="closeModal('complainModal')" class="text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
+    <div class="glass-card rounded-3xl p-5 space-y-3 border border-slate-800">
+      <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
+        <span class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+          <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i> System Time
+        </span>
+        <span id="liveClock" class="font-mono text-xs text-amber-400 font-bold">00:00:00 AM</span>
+      </div>
+      <div class="p-3 bg-brand-950/30 border border-brand-500/20 rounded-2xl space-y-1.5">
+        <div class="flex items-center gap-1.5 text-brand-400 text-xs font-bold"><i data-lucide="shield-alert" class="w-4 h-4"></i> Active Protection Protocol</div>
+        <p class="text-[11px] text-slate-300 leading-relaxed">Women emergency services, 999 hotline & police cyber desk integration active nationwide.</p>
+      </div>
+    </div>
+  </div>
 
-            <form id="complainForm" class="py-4 space-y-4">
-                <div>
-                    <label class="text-xs text-slate-400 font-medium block mb-1">Complaint Details</label>
-                    <textarea name="complaint" required rows="4" placeholder="Write your complaint or distress message here..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white outline-none focus:border-brand-500 placeholder-slate-500 resize-none"></textarea>
-                </div>
+  <!-- CENTER -->
+  <div class="lg:col-span-6 space-y-6 order-1 lg:order-2">
 
-                <div>
-                    <label class="text-xs text-slate-400 font-medium block mb-1">Attach Evidence (Optional)</label>
-                    <input type="file" name="image" accept="image/*" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-500/20 file:text-brand-400 hover:file:bg-brand-500/30">
-                </div>
-
-                <div class="flex gap-3 pt-2">
-                    <button type="button" onclick="closeModal('complainModal')" class="w-1/2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold py-3 rounded-xl transition text-xs">
-                        Cancel
-                    </button>
-                    <button type="submit" class="w-1/2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-xl transition text-xs shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-1.5">
-                        <i data-lucide="send" class="w-4 h-4"></i> Send Alert
-                    </button>
-                </div>
-            </form>
-        </div>
+    <div class="grid grid-cols-3 gap-3">
+      <a href="tel:999" class="glass-card hover:bg-brand-500/20 border-brand-500/30 p-3.5 rounded-2xl flex flex-col items-center text-center transition group active:scale-95 glow-box-brand">
+        <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center mb-1.5 group-hover:bg-brand-500 group-hover:text-white transition"><i data-lucide="phone-call" class="w-5 h-5"></i></div>
+        <span class="text-sm font-black text-white">999</span>
+        <span class="text-[9px] text-slate-400 uppercase tracking-tighter font-semibold">National SOS</span>
+      </a>
+      <a href="tel:109" class="glass-card hover:bg-purple-500/20 border-purple-500/30 p-3.5 rounded-2xl flex flex-col items-center text-center transition group active:scale-95">
+        <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-1.5 group-hover:bg-purple-500 group-hover:text-white transition"><i data-lucide="heart-handshake" class="w-5 h-5"></i></div>
+        <span class="text-sm font-black text-white">109 / 10924</span>
+        <span class="text-[9px] text-slate-400 uppercase tracking-tighter font-semibold">Women Safety</span>
+      </a>
+      <a href="tel:01769690033" class="glass-card hover:bg-sky-500/20 border-sky-500/30 p-3.5 rounded-2xl flex flex-col items-center text-center transition group active:scale-95">
+        <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-1.5 group-hover:bg-sky-500 group-hover:text-white transition"><i data-lucide="lock" class="w-5 h-5"></i></div>
+        <span class="text-xs font-black text-white mt-1">Cyber Support</span>
+        <span class="text-[9px] text-slate-400 uppercase tracking-tighter font-semibold">Police Cyber</span>
+      </a>
     </div>
 
-    <!-- PRODUCT SHOWCASE FULL DRAWER -->
-    <div id="productPage" class="hidden fixed inset-0 bg-slate-950/95 backdrop-blur-xl z-50 overflow-y-auto p-4 sm:p-6 animate-in slide-in-from-bottom duration-300">
-        <div class="max-w-xl mx-auto space-y-5 py-4">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
-                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-lg font-bold text-white">SAFEWAVE Safety Store</h2>
-                        <p class="text-xs text-slate-400">Personal Emergency Gear & Devices</p>
-                    </div>
-                </div>
-                <button onclick="closeProduct()" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/15 shadow-2xl text-center space-y-6 relative overflow-hidden">
+      <div class="absolute -top-16 -right-16 w-40 h-40 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-16 -left-16 w-40 h-40 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
-            <div class="grid grid-cols-1 gap-4">
-                <div class="glass-panel p-4 rounded-2xl border border-white/10 flex items-center gap-4">
-                    <div class="w-20 h-20 bg-slate-950 rounded-xl flex items-center justify-center border border-slate-800 text-brand-500 flex-shrink-0">
-                        <i data-lucide="shield" class="w-10 h-10"></i>
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="font-bold text-white text-sm">SAFEWAVE Smart Locker</h3>
-                        <p class="text-xs text-slate-400 mb-2">Encrypted Hardware SOS Unit</p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-brand-400 font-extrabold text-sm">2,000 ৳</span>
-                            <button onclick="buyProduct('SAFEWAVE Smart Locker', 2500)" class="bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-600 to-rose-400 shadow-xl shadow-brand-500/30 text-white mb-1">
+        <i data-lucide="key-round" class="w-8 h-8"></i>
+      </div>
 
-                <div class="glass-panel p-4 rounded-2xl border border-white/10 flex items-center gap-4">
-                    <div class="w-20 h-20 bg-slate-950 rounded-xl flex items-center justify-center border border-slate-800 text-amber-500 flex-shrink-0">
-                        <i data-lucide="volume-2" class="w-10 h-10"></i>
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="font-bold text-white text-sm">Portable Siren Alarm</h3>
-                        <p class="text-xs text-slate-400 mb-2">130dB High Decibel Warning Siren</p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-brand-400 font-extrabold text-sm">1,100 ৳</span>
-                            <button onclick="buyProduct('Portable Siren Alarm', 1200)" class="bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
+      <div>
+        <h2 class="text-2xl font-black text-white tracking-tight">Secure Profile Locker</h2>
+        <p class="text-xs text-slate-400 mt-1">Enter emergency passcode to access guardian & medical contact records</p>
+      </div>
 
-                <div class="glass-panel p-4 rounded-2xl border border-white/10 flex items-center gap-4">
-                    <div class="w-20 h-20 bg-slate-950 rounded-xl flex items-center justify-center border border-slate-800 text-emerald-500 flex-shrink-0">
-                        <i data-lucide="wind" class="w-10 h-10"></i>
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="font-bold text-white text-sm">Pepper Defense Spray</h3>
-                        <p class="text-xs text-slate-400 mb-2">Quick Release Maximum Strength</p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-brand-400 font-extrabold text-sm">500 ৳</span>
-                            <button onclick="buyProduct('Pepper Defense Spray', 800)" class="bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div class="space-y-3.5 max-w-md mx-auto">
+        <input type="password" id="codeInput" placeholder="Enter Passcode (e.g. 12345)..."
+          class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-brand-500 text-white placeholder-slate-500 text-center text-lg tracking-widest py-4 px-4 rounded-2xl outline-none transition shadow-inner font-mono">
+        <button onclick="checkCode()" class="w-full bg-gradient-to-r from-brand-600 via-rose-500 to-brand-500 hover:from-brand-500 hover:to-rose-400 text-white font-extrabold py-4 px-4 rounded-2xl transition shadow-xl shadow-brand-600/35 active:scale-[0.99] flex items-center justify-center gap-2 text-sm uppercase tracking-wider">
+          <i data-lucide="unlock" class="w-5 h-5"></i> Unlock Medical Profile
+        </button>
+      </div>
 
-            <button onclick="closeProduct()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl transition text-sm">
-                Close Store
-            </button>
+      <div class="pt-4 border-t border-slate-800 space-y-3">
+        <p class="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Rapid Response Dispatch</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button onclick="showPoliceModal()" class="bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 rounded-xl py-3 px-3 text-xs font-semibold transition flex items-center justify-center gap-2">
+            <i data-lucide="shield" class="w-4 h-4 text-blue-400"></i> Police Station
+          </button>
+          <button onclick="showFireModal()" class="bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 rounded-xl py-3 px-3 text-xs font-semibold transition flex items-center justify-center gap-2">
+            <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i> Fire Service
+          </button>
+          <button onclick="showComplainModal()" class="bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 rounded-xl py-3 px-3 text-xs font-semibold transition flex items-center justify-center gap-2">
+            <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i> Submit Alert
+          </button>
         </div>
+      </div>
     </div>
 
-    <!-- SELF DEFENCE TIPS FULL DRAWER -->
-    <div id="selfDefencePage" class="hidden fixed inset-0 bg-slate-950/95 backdrop-blur-xl z-50 overflow-y-auto p-4 sm:p-6 animate-in slide-in-from-bottom duration-300">
-        <div class="max-w-2xl mx-auto space-y-6 py-4">
-            
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                        <i data-lucide="book-open" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-lg font-bold text-white">Women Safety Protocols</h2>
-                        <p class="text-xs text-slate-400">Essential Tactical Defense & Emergency Guidelines</p>
-                    </div>
-                </div>
-                <button onclick="closeSelfDefence()" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-
-            <div class="glass-panel p-5 rounded-2xl border border-white/10 space-y-3">
-                <div class="flex items-center gap-2 text-brand-400 font-bold text-sm">
-                    <i data-lucide="zap" class="w-4 h-4"></i> 1. Physical Defense & Vulnerable Target Points
-                </div>
-                <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
-                    <li><b>Target Vulnerable Areas:</b> In physical conflict, aim directly for sensitive areas: Eyes (poke), Nose (palm strike upward), Throat (jab), Groin (kick/knee), and Instep (heel stamp).</li>
-                    <li><b>Key Weapon Technique:</b> Hold house/car keys protruding between fingers firmly when walking alone at night.</li>
-                    <li><b>Break Wrist Grips:</b> Rotate wrist towards the opponent's thumb joint to break free instantly.</li>
-                </ul>
-            </div>
-
-            <div class="glass-panel p-5 rounded-2xl border border-white/10 space-y-3">
-                <div class="flex items-center gap-2 text-amber-400 font-bold text-sm">
-                    <i data-lucide="navigation" class="w-4 h-4"></i> 2. Public Transport & Commute Protocol
-                </div>
-                <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
-                    <li><b>Live Location Sharing:</b> Send live location to family before boarding Rickshaw, CNG, or Uber.</li>
-                    <li><b>Fake Call Technique:</b> Speak vehicle license plate number loudly on a fake call if suspicious.</li>
-                    <li><b>Aisle Seating Rule:</b> Sit near exits in buses/trains. Avoid isolated back corners.</li>
-                </ul>
-            </div>
-
-            <div class="glass-panel p-5 rounded-2xl border border-white/10 space-y-3">
-                <div class="flex items-center gap-2 text-sky-400 font-bold text-sm">
-                    <i data-lucide="lock" class="w-4 h-4"></i> 3. Cyber Safety & Stalking Safeguards
-                </div>
-                <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
-                    <li><b>Police Cyber Support for Women:</b> Call <b>01769-690033</b> or email <i>cyberwomen@police.gov.bd</i>.</li>
-                    <li><b>Preserve Evidence:</b> Take full screenshots showing timestamps and URLs before reporting.</li>
-                    <li><b>Enable 2FA:</b> Secure all social accounts with Two-Factor Authentication.</li>
-                </ul>
-            </div>
-
-            <button onclick="closeSelfDefence()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl transition text-sm">
-                Close Safety Guide
-            </button>
+    <div id="details" class="hidden w-full glass-panel rounded-3xl p-6 border border-emerald-500/50 shadow-2xl space-y-5 glow-box-emerald">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+        <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4"></i> Profile Lock Cleared</span>
+        <button onclick="closeProfile()" class="text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+        <img id="profileImg" src="" alt="Profile Image" class="w-28 h-28 rounded-2xl border-4 border-slate-800 shadow-xl object-cover">
+        <div class="space-y-1">
+          <h3 id="profileName" class="text-xl font-black text-white"></h3>
+          <span id="blood" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-red-500/20 text-red-400 border border-red-500/40"></span>
+          <p class="text-xs text-slate-400">Status: Verified SAFEWAVE Holder</p>
         </div>
+      </div>
+      <div class="space-y-2.5 text-xs text-slate-300 bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
+        <div class="flex justify-between py-1 border-b border-slate-800"><span class="text-slate-500 font-medium">Personal Phone:</span> <span id="phone" class="font-bold text-white font-mono"></span></div>
+        <div class="flex justify-between py-1 border-b border-slate-800"><span class="text-slate-500 font-medium">Father / Guardian:</span> <span id="father" class="font-bold text-white"></span></div>
+        <div class="flex justify-between py-1 border-b border-slate-800"><span class="text-slate-500 font-medium">Guardian Contact:</span> <span id="fphone" class="font-bold text-emerald-400 font-mono"></span></div>
+        <div class="flex justify-between py-1 border-b border-slate-800"><span class="text-slate-500 font-medium">Address:</span> <span id="address" class="font-semibold text-white"></span></div>
+        <div class="flex justify-between py-1"><span class="text-slate-500 font-medium">Emergency Email:</span> <span id="email" class="font-semibold text-white"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="lg:col-span-3 space-y-5 order-3">
+
+    <div class="glass-card rounded-3xl p-5 space-y-3.5 border border-slate-800 relative overflow-hidden group">
+      <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
+        <span id="artTitle" class="text-xs font-bold text-brand-400 uppercase tracking-wider flex items-center gap-2">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-brand-500 animate-pulse"></i> Danger Alert Scene
+        </span>
+        <button onclick="toggleVisualScene()" class="text-[10px] bg-brand-500/20 text-brand-400 font-extrabold px-2 py-0.5 rounded-full border border-brand-500/30 hover:bg-brand-500/40 transition">TOGGLE MODE</button>
+      </div>
+
+      <div class="relative w-full h-48 bg-slate-950/90 rounded-2xl border border-slate-800/80 overflow-hidden flex items-center justify-center p-3">
+        <div class="absolute w-28 h-28 bg-brand-600/30 rounded-full blur-2xl animate-ping-slow pointer-events-none"></div>
+        <svg id="safetySvg" class="w-full h-full relative z-10 animate-float" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 40 Q40 20 60 50 T30 90" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.5" class="animate-pulse" />
+          <path d="M180 30 Q160 10 140 40 T170 80" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.5" class="animate-pulse" />
+          <circle cx="100" cy="65" r="28" fill="#1e293b" stroke="#f43f5e" stroke-width="2" />
+          <path d="M72 65 Q70 35 100 35 Q130 35 128 65 Q125 90 98 90 Q74 90 72 65 Z" fill="#0f172a" />
+          <ellipse cx="88" cy="62" rx="3.5" ry="5" fill="#38bdf8" class="animate-pulse" />
+          <ellipse cx="112" cy="62" rx="3.5" ry="5" fill="#38bdf8" class="animate-pulse" />
+          <rect x="80" y="76" width="40" height="7" rx="3.5" fill="#e11d48" opacity="0.9" />
+          <path d="M100 10 L140 32 V70 Q100 120 100 145 Q100 120 60 70 V32 Z" fill="url(#shieldGlow)" stroke="#fb7185" stroke-width="2.5" opacity="0.85" />
+          <defs>
+            <linearGradient id="shieldGlow" x1="60" y1="10" x2="140" y2="145" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f43f5e" stop-opacity="0.3"/>
+              <stop offset="1" stop-color="#38bdf8" stop-opacity="0.1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div id="artCaption" class="absolute bottom-2 left-2 right-2 text-center bg-slate-950/90 backdrop-blur-md border border-slate-800 py-1 px-2 rounded-xl text-[10px] text-slate-300 font-medium">
+          <span class="text-brand-400 font-bold">Threat Alert:</span> Stand Strong & Sound Alarm
+        </div>
+      </div>
     </div>
 
-    <!-- TOAST NOTIFICATION BOX CONTAINER -->
-    <div id="toastBox" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300"></div>
+    <div class="glass-card rounded-3xl p-5 space-y-3.5 border border-slate-800">
+      <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
+        <span class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4 text-emerald-400"></i> Safety Protocols</span>
+        <button onclick="openSelfDefence()" class="text-[11px] text-emerald-400 hover:underline font-semibold">View All</button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div onclick="openSelfDefence()" class="p-3 bg-slate-900/80 hover:bg-slate-800/90 rounded-2xl border border-slate-800 cursor-pointer transition space-y-1">
+          <div class="font-bold text-amber-400 flex items-center gap-1.5"><i data-lucide="zap" class="w-3.5 h-3.5"></i> Physical Counter Strikes</div>
+          <p class="text-[11px] text-slate-400 line-clamp-2">Target eyes, throat, nose & groin to neutralize threats and escape.</p>
+        </div>
+        <div onclick="openSelfDefence()" class="p-3 bg-slate-900/80 hover:bg-slate-800/90 rounded-2xl border border-slate-800 cursor-pointer transition space-y-1">
+          <div class="font-bold text-sky-400 flex items-center gap-1.5"><i data-lucide="navigation" class="w-3.5 h-3.5"></i> Ride Sharing Rules</div>
+          <p class="text-[11px] text-slate-400 line-clamp-2">Share live GPS coordinates and use Fake Call trigger during commutes.</p>
+        </div>
+      </div>
+    </div>
 
-    <!-- EMAILJS LIBRARY -->
-    <script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <div class="glass-card rounded-3xl p-5 space-y-3 border border-slate-800">
+      <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
+        <span class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2"><i data-lucide="shopping-bag" class="w-4 h-4 text-amber-400"></i> Safety Store</span>
+        <button onclick="openProduct()" class="text-[11px] text-amber-400 hover:underline font-semibold">Store</button>
+      </div>
+      <div class="p-3 bg-gradient-to-br from-slate-900 to-slate-950 rounded-2xl border border-slate-800 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0"><i data-lucide="volume-2" class="w-5 h-5"></i></div>
+        <div>
+          <h5 class="text-xs font-bold text-white">130dB Personal Siren</h5>
+          <p class="text-[10px] text-slate-400">High sound output alarm</p>
+        </div>
+      </div>
+      <button onclick="openProduct()" class="w-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 font-bold py-2.5 rounded-xl text-xs transition border border-amber-500/30">Browse Emergency Gear</button>
+    </div>
+  </div>
+</main>
 
-    <!-- MAIN JAVASCRIPT APP LOGIC -->
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            if (window.lucide) {
-                lucide.createIcons();
-            }
-        });
+<footer class="w-full text-center py-4 border-t border-white/5 text-[11px] text-slate-500 font-medium relative z-10 bg-slate-950/80 backdrop-blur-md">
+  Team SAFEWAVE Women Protection Platform &copy; 2026. All Rights Reserved. Emergency Dispatch Online.
+</footer>
 
-        /* INITIALIZE EMAILJS */
-        (function(){
-            try {
-                if (window.emailjs) {
-                    emailjs.init("iElnLb46i9uTp9sEl");
-                }
-            } catch(e){ console.log(e); }
-        })();
+<!-- FAKE CALL MODAL -->
+<div id="fakeCallModal" class="hidden fixed inset-0 bg-slate-950/95 backdrop-blur-2xl z-50 flex items-center justify-center p-6">
+  <div class="w-full max-w-xs text-center space-y-8">
+    <div class="space-y-3">
+      <div class="relative w-24 h-24 mx-auto">
+        <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 animate-ping"></span>
+        <div class="relative w-24 h-24 rounded-full bg-slate-800 border-2 border-emerald-500 flex items-center justify-center text-white text-3xl font-bold shadow-2xl">
+          <i data-lucide="user" class="w-12 h-12 text-emerald-400"></i>
+        </div>
+      </div>
+      <div>
+        <h3 class="text-2xl font-black text-white">Father (Emergency)</h3>
+        <p class="text-xs text-emerald-400 font-mono animate-pulse">Incoming Urgent Call...</p>
+      </div>
+    </div>
+    <div class="flex items-center justify-around pt-6">
+      <button onclick="declineFakeCall()" class="w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg shadow-red-600/40 active:scale-95 transition"><i data-lucide="phone-off" class="w-7 h-7"></i></button>
+      <button onclick="acceptFakeCall()" class="w-16 h-16 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-600/40 active:scale-95 transition"><i data-lucide="phone" class="w-7 h-7"></i></button>
+    </div>
+  </div>
+</div>
 
-        /* CANVAS BACKGROUND ANIMATION MATRIX */
-        const canvas = document.getElementById('radarCanvas');
-        const ctx = canvas.getContext('2d');
-        let width, height, particles = [];
+<!-- POLICE MODAL -->
+<div id="policeModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+  <div class="glass-panel w-full max-w-md rounded-3xl p-6 border border-slate-700 shadow-2xl relative space-y-4">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center"><i data-lucide="shield" class="w-5 h-5"></i></div>
+        <h3 class="font-bold text-white text-base">Police Station Directory</h3>
+      </div>
+      <button onclick="closeModal('policeModal')" class="text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="space-y-3">
+      <div>
+        <label class="text-xs text-slate-400 font-medium block mb-1">Select Division</label>
+        <select id="divisionSelect" onchange="loadDistricts()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white outline-none focus:border-brand-500">
+          <option value="">Select Division</option><option value="Dhaka">Dhaka</option><option value="Khulna">Khulna</option><option value="Rajshahi">Rajshahi</option><option value="Chattogram">Chattogram</option><option value="Rangpur">Rangpur</option><option value="Barisal">Barisal</option><option value="Sylhet">Sylhet</option><option value="Mymensingh">Mymensingh</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-xs text-slate-400 font-medium block mb-1">Select District</label>
+        <select id="districtSelect" onchange="loadStations()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white outline-none focus:border-brand-500">
+          <option value="">Select District</option>
+        </select>
+      </div>
+    </div>
+    <div id="stationList" class="max-h-52 overflow-y-auto space-y-2 pr-1 pt-2">
+      <div class="text-center py-6 text-slate-500 text-xs">Select Division & District to view stations.</div>
+    </div>
+    <button onclick="closeModal('policeModal')" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-medium py-2.5 rounded-xl transition text-xs">Close Directory</button>
+  </div>
+</div>
 
-        function resizeCanvas() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
+<!-- FIRE MODAL -->
+<div id="fireModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+  <div class="glass-panel w-full max-w-md rounded-3xl p-6 border border-slate-700 shadow-2xl relative space-y-4">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center"><i data-lucide="flame" class="w-5 h-5"></i></div>
+        <h3 class="font-bold text-white text-base">Fire Service Stations</h3>
+      </div>
+      <button onclick="closeModal('fireModal')" class="text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="space-y-3">
+      <div>
+        <label class="text-xs text-slate-400 font-medium block mb-1">Select Division</label>
+        <select id="fireDivisionSelect" onchange="loadFireDistricts()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white outline-none focus:border-amber-500">
+          <option value="">Select Division</option><option value="Dhaka">Dhaka</option><option value="Khulna">Khulna</option><option value="Rajshahi">Rajshahi</option><option value="Chattogram">Chattogram</option><option value="Rangpur">Rangpur</option><option value="Barisal">Barisal</option><option value="Sylhet">Sylhet</option><option value="Mymensingh">Mymensingh</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-xs text-slate-400 font-medium block mb-1">Select District</label>
+        <select id="fireDistrictSelect" onchange="loadFireStations()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white outline-none focus:border-amber-500">
+          <option value="">Select District</option>
+        </select>
+      </div>
+    </div>
+    <div id="fireStationList" class="max-h-52 overflow-y-auto space-y-2 pr-1 pt-2">
+      <div class="text-center py-6 text-slate-500 text-xs">Select Division & District to view stations.</div>
+    </div>
+    <button onclick="closeModal('fireModal')" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-medium py-2.5 rounded-xl transition text-xs">Close Directory</button>
+  </div>
+</div>
 
-        class Particle {
-            constructor() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.vx = (Math.random() - 0.5) * 0.5;
-                this.vy = (Math.random() - 0.5) * 0.5;
-                this.radius = Math.random() * 1.8 + 0.5;
-                this.alpha = Math.random() * 0.5 + 0.2;
-            }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                if (this.x < 0 || this.x > width) this.vx *= -1;
-                if (this.y < 0 || this.y > height) this.vy *= -1;
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(244, 63, 94, ${this.alpha})`;
-                ctx.fill();
-            }
-        }
+<!-- COMPLAINT MODAL -->
+<div id="complainModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+  <div class="glass-panel w-full max-w-md rounded-3xl p-6 border border-slate-700 shadow-2xl relative">
+    <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center"><i data-lucide="file-text" class="w-5 h-5"></i></div>
+        <h3 class="font-bold text-white text-base">Submit Online Complaint</h3>
+      </div>
+      <button onclick="closeModal('complainModal')" class="text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <form id="complainForm" class="py-4 space-y-4">
+      <div>
+        <label class="text-xs text-slate-400 font-medium block mb-1">Complaint Details</label>
+        <textarea name="complaint" required rows="4" placeholder="Write your complaint or distress message here..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white outline-none focus:border-brand-500 placeholder-slate-500 resize-none"></textarea>
+      </div>
+      <div>
+        <label class="text-xs text-slate-400 font-medium block mb-1">Attach Evidence (Optional)</label>
+        <input type="file" name="image" accept="image/*" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-500/20 file:text-brand-400 hover:file:bg-brand-500/30">
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="closeModal('complainModal')" class="w-1/2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold py-3 rounded-xl transition text-xs">Cancel</button>
+        <button type="submit" class="w-1/2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-xl transition text-xs shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-1.5">
+          <i data-lucide="send" class="w-4 h-4"></i> Send Alert
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
 
-        for (let i = 0; i < 45; i++) particles.push(new Particle());
+<!-- STORE DRAWER -->
+<div id="productPage" class="hidden fixed inset-0 bg-slate-950/95 backdrop-blur-xl z-50 overflow-y-auto p-4 sm:p-6">
+  <div class="max-w-xl mx-auto space-y-5 py-4">
+    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center"><i data-lucide="shopping-bag" class="w-6 h-6"></i></div>
+        <div>
+          <h2 class="text-lg font-bold text-white">SAFEWAVE Safety Store</h2>
+          <p class="text-xs text-slate-400">Personal Emergency Gear & Devices</p>
+        </div>
+      </div>
+      <button onclick="closeProduct()" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="grid grid-cols-1 gap-4">
+      <div class="glass-panel p-4 rounded-2xl border border-white/10 flex items-center gap-4">
+        <div class="w-20 h-20 bg-slate-950 rounded-xl flex items-center justify-center border border-slate-800 text-brand-500 flex-shrink-0"><i data-lucide="shield" class="w-10 h-10"></i></div>
+        <div class="flex-1">
+          <h3 class="font-bold text-white text-sm">SAFEWAVE Smart Locker</h3>
+          <p class="text-xs text-slate-400 mb-2">Encrypted Hardware SOS Unit</p>
+          <div class="flex items-center justify-between">
+            <span class="text-brand-400 font-extrabold text-sm">2,000 ৳</span>
+            <button onclick="buyProduct('SAFEWAVE Smart Locker', 2500)" class="bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="glass-panel p-4 rounded-2xl border border-white/10 flex items-center gap-4">
+        <div class="w-20 h-20 bg-slate-950 rounded-xl flex items-center justify-center border border-slate-800 text-amber-500 flex-shrink-0"><i data-lucide="volume-2" class="w-10 h-10"></i></div>
+        <div class="flex-1">
+          <h3 class="font-bold text-white text-sm">Portable Siren Alarm</h3>
+          <p class="text-xs text-slate-400 mb-2">130dB High Decibel Warning Siren</p>
+          <div class="flex items-center justify-between">
+            <span class="text-brand-400 font-extrabold text-sm">1,100 ৳</span>
+            <button onclick="buyProduct('Portable Siren Alarm', 1200)" class="bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="glass-panel p-4 rounded-2xl border border-white/10 flex items-center gap-4">
+        <div class="w-20 h-20 bg-slate-950 rounded-xl flex items-center justify-center border border-slate-800 text-emerald-500 flex-shrink-0"><i data-lucide="wind" class="w-10 h-10"></i></div>
+        <div class="flex-1">
+          <h3 class="font-bold text-white text-sm">Pepper Defense Spray</h3>
+          <p class="text-xs text-slate-400 mb-2">Quick Release Maximum Strength</p>
+          <div class="flex items-center justify-between">
+            <span class="text-brand-400 font-extrabold text-sm">500 ৳</span>
+            <button onclick="buyProduct('Pepper Defense Spray', 800)" class="bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button onclick="closeProduct()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl transition text-sm">Close Store</button>
+  </div>
+</div>
 
-        function animateCanvas() {
-            ctx.clearRect(0, 0, width, height);
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 130) {
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.strokeStyle = `rgba(244, 63, 94, ${0.15 - dist / 1000})`;
-                        ctx.lineWidth = 0.6;
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(animateCanvas);
-        }
-        animateCanvas();
+<!-- SAFETY GUIDE DRAWER -->
+<div id="selfDefencePage" class="hidden fixed inset-0 bg-slate-950/95 backdrop-blur-xl z-50 overflow-y-auto p-4 sm:p-6">
+  <div class="max-w-2xl mx-auto space-y-6 py-4">
+    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center"><i data-lucide="book-open" class="w-6 h-6"></i></div>
+        <div>
+          <h2 class="text-lg font-bold text-white">Women Safety Protocols</h2>
+          <p class="text-xs text-slate-400">Essential Tactical Defense & Emergency Guidelines</p>
+        </div>
+      </div>
+      <button onclick="closeSelfDefence()" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
 
-        /* LIVE SYSTEM CLOCK */
-        function updateClock() {
-            const now = new Date();
-            const el = document.getElementById('liveClock');
-            if (el) el.innerText = now.toLocaleTimeString();
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
+    <div class="glass-panel p-5 rounded-2xl border border-white/10 space-y-3">
+      <div class="flex items-center gap-2 text-brand-400 font-bold text-sm"><i data-lucide="zap" class="w-4 h-4"></i> 1. Physical Defense & Vulnerable Target Points</div>
+      <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+        <li><b>Target Vulnerable Areas:</b> In physical conflict, aim directly for sensitive areas: Eyes (poke), Nose (palm strike upward), Throat (jab), Groin (kick/knee), and Instep (heel stamp).</li>
+        <li><b>Key Weapon Technique:</b> Hold house/car keys protruding between fingers firmly when walking alone at night.</li>
+        <li><b>Break Wrist Grips:</b> Rotate wrist towards the opponent's thumb joint to break free instantly.</li>
+      </ul>
+    </div>
 
-        /* PROFILE LOCKER DATABASE */
-        const profiles = {
-            "12345": {
-                name: "Md ZihadUL Islam",
-                img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300",
-                blood: "A+",
-                phone: "01887039083",
-                father: "Md Jamal Uddin",
-                fphone: "01576760222",
-                address: "Kushtia, Bangladesh",
-                email: "mdzihadul0132@gmail.com"
-            },
-            "01320029": {
-                name: "Emergency User Card",
-                img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=300",
-                blood: "B+",
-                phone: "01700000000",
-                father: "Guardian Record",
-                fphone: "01800000000",
-                address: "Dhaka, Bangladesh",
-                email: "emergency@safewave.org"
-            }
-        };
+    <div class="glass-panel p-5 rounded-2xl border border-white/10 space-y-3">
+      <div class="flex items-center gap-2 text-amber-400 font-bold text-sm"><i data-lucide="navigation" class="w-4 h-4"></i> 2. Public Transport & Commute Protocol</div>
+      <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+        <li><b>Live Location Sharing:</b> Send live location to family before boarding Rickshaw, CNG, or Uber.</li>
+        <li><b>Fake Call Technique:</b> Speak vehicle license plate number loudly on a fake call if suspicious.</li>
+        <li><b>Aisle Seating Rule:</b> Sit near exits in buses/trains. Avoid isolated back corners.</li>
+      </ul>
+    </div>
 
-        /* POLICE DIRECTORY DATA */
-        const data = {
-            "Dhaka": {
-                "Dhaka": [
-                    {name: "Dhanmondi Police Station", phone: "02-9123456"},
-                    {name: "Mirpur Police Station", phone: "02-9876543"},
-                    {name: "Motijheel Police Station", phone: "02-9331234"},
-                    {name: "Gulshan Police Station", phone: "02-9884444"},
-                    {name: "Uttara Model Police Station", phone: "02-8951234"}
-                ],
-                "Gazipur": [{name: "Gazipur Sadar Police Station", phone: "0921-123456"}],
-                "Narayanganj": [{name: "Narayanganj Police Station", phone: "0671-234567"}]
-            },
-            "Khulna": {
-                "Kushtia": [
-                    {name: "Kushtia Police Station", phone: "071-1234567"},
-                    {name: "Islamic University Police Station", phone: "071-7654321"}
-                ],
-                "Jhenaidah": [{name: "Jhenaidah Police Station", phone: "0451-987654"}],
-                "Khulna": [
-                    {name: "Khulna Sadar Police Station", phone: "041-123456"},
-                    {name: "Sonadanga Police Station", phone: "041-654321"}
-                ]
-            },
-            "Rajshahi": {
-                "Rajshahi": [
-                    {name: "Rajshahi Sadar Police Station", phone: "0721-123456"},
-                    {name: "Motihar Police Station", phone: "0721-654321"}
-                ]
-            },
-            "Chattogram": {
-                "Chattogram": [
-                    {name: "Kotwali Police Station", phone: "031-123456"},
-                    {name: "Pahartali Police Station", phone: "031-654321"}
-                ],
-                "Cox's Bazar": [{name: "Cox's Bazar Police Station", phone: "0341-123456"}]
-            },
-            "Rangpur": { "Rangpur": [{name: "Rangpur Police Station", phone: "0521-123456"}] },
-            "Barisal": { "Barisal": [{name: "Barisal Police Station", phone: "0431-123456"}] },
-            "Sylhet": { "Sylhet": [{name: "Sylhet Kotwali Police Station", phone: "0821-123456"}] },
-            "Mymensingh": { "Mymensingh": [{name: "Mymensingh Police Station", phone: "091-123456"}] }
-        };
+    <div class="glass-panel p-5 rounded-2xl border border-white/10 space-y-3">
+      <div class="flex items-center gap-2 text-sky-400 font-bold text-sm"><i data-lucide="lock" class="w-4 h-4"></i> 3. Cyber Safety & Stalking Safeguards</div>
+      <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+        <li><b>Police Cyber Support for Women:</b> Call <b>01769-690033</b> or email <i>cyberwomen@police.gov.bd</i>.</li>
+        <li><b>Preserve Evidence:</b> Take full screenshots showing timestamps and URLs before reporting.</li>
+        <li><b>Enable 2FA:</b> Secure all social accounts with Two-Factor Authentication.</li>
+      </ul>
+    </div>
 
-        /* FIRE SERVICE DIRECTORY DATA */
-        const fireData = {
-            "Dhaka": {
-                "Dhaka": [
-                    {name: "Fire Service Central Control Room", phone: "02-9555555"},
-                    {name: "Dhaka Central HQ Duty Officer", phone: "01713-038181"},
-                    {name: "Siddikbazar Fire Station", phone: "02-9556666"},
-                    {name: "Mirpur Fire Station", phone: "02-9002222"}
-                ],
-                "Gazipur": [{name: "Gazipur Fire Station", phone: "0921-61555"}]
-            },
-            "Khulna": {
-                "Kushtia": [
-                    {name: "Kushtia Fire Station", phone: "071-7654321"},
-                    {name: "Kushtia Emergency Fire Control", phone: "01713-373333"}
-                ],
-                "Khulna": [{name: "Khulna Divisional Fire Office", phone: "041-760333"}]
-            },
-            "Chattogram": { "Chattogram": [{name: "Agrabad Central Fire Station", phone: "031-716333"}] },
-            "Rajshahi": { "Rajshahi": [{name: "Rajshahi Central Fire Station", phone: "0721-772222"}] }
-        };
+    <button onclick="closeSelfDefence()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl transition text-sm">Close Safety Guide</button>
+  </div>
+</div>
 
-        /* FIRE SERVICE DROPDOWN LOGIC */
-        function loadFireDistricts() {
-            const division = document.getElementById("fireDivisionSelect").value;
-            const districtSelect = document.getElementById("fireDistrictSelect");
-            districtSelect.innerHTML = "<option value=''>Select District</option>";
-            
-            if (fireData[division]) {
-                Object.keys(fireData[division]).forEach(district => {
-                    districtSelect.innerHTML += `<option value="${district}">${district}</option>`;
-                });
-            }
-            document.getElementById("fireStationList").innerHTML = `<div class="text-center py-6 text-slate-500 text-xs">Select District to view stations.</div>`;
-        }
+<div id="toastBox" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300"></div>
 
-        function loadFireStations() {
-            const division = document.getElementById("fireDivisionSelect").value;
-            const district = document.getElementById("fireDistrictSelect").value;
-            const stationList = document.getElementById("fireStationList");
-            stationList.innerHTML = "";
+<script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
 
-            if (fireData[division] && fireData[division][district]) {
-                fireData[division][district].forEach(station => {
-                    stationList.innerHTML += `
-                        <div class="p-2.5 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between text-xs">
-                            <div>
-                                <h5 class="font-semibold text-white">${station.name}</h5>
-                                <p class="text-slate-400 text-[10px]">Fire Emergency</p>
-                            </div>
-                            <a href="tel:${station.phone}" class="bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 font-mono font-bold px-2.5 py-1 rounded-lg border border-amber-500/30 flex items-center gap-1 transition">
-                                <i data-lucide="phone-call" class="w-3 h-3"></i> ${station.phone}
-                            </a>
-                        </div>
-                    `;
-                });
-                if (window.lucide) lucide.createIcons();
-            }
-        }
+<script>
+document.addEventListener("DOMContentLoaded", function () { if (window.lucide) lucide.createIcons(); });
 
-        /* POLICE DIRECTORY DROPDOWN LOGIC */
-        function loadDistricts() {
-            const division = document.getElementById("divisionSelect").value;
-            const districtSelect = document.getElementById("districtSelect");
-            districtSelect.innerHTML = "<option value=''>Select District</option>";
-            
-            if (data[division]) {
-                Object.keys(data[division]).forEach(district => {
-                    districtSelect.innerHTML += `<option value="${district}">${district}</option>`;
-                });
-            }
-            document.getElementById("stationList").innerHTML = `<div class="text-center py-6 text-slate-500 text-xs">Select District to view stations.</div>`;
-        }
+/* EMAILJS */
+(function(){
+  try { if (window.emailjs) emailjs.init("iElnLb46i9uTp9sEl"); } catch(e){ console.log(e); }
+})();
 
-        function loadStations() {
-            const division = document.getElementById("divisionSelect").value;
-            const district = document.getElementById("districtSelect").value;
-            const stationList = document.getElementById("stationList");
-            stationList.innerHTML = "";
+/* CANVAS BACKGROUND */
+const canvas = document.getElementById('radarCanvas');
+const ctx = canvas.getContext('2d');
+let width, height, particles = [];
+function resizeCanvas() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
 
-            if (data[division] && data[division][district]) {
-                data[division][district].forEach(station => {
-                    stationList.innerHTML += `
-                        <div class="p-2.5 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between text-xs">
-                            <div>
-                                <h5 class="font-semibold text-white">${station.name}</h5>
-                                <p class="text-slate-400 text-[10px]">Police Station</p>
-                            </div>
-                            <a href="tel:${station.phone}" class="bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 font-mono font-bold px-2.5 py-1 rounded-lg border border-blue-500/30 flex items-center gap-1 transition">
-                                <i data-lucide="phone-call" class="w-3 h-3"></i> ${station.phone}
-                            </a>
-                        </div>
-                    `;
-                });
-                if (window.lucide) lucide.createIcons();
-            }
-        }
+class Particle {
+  constructor() {
+    this.x = Math.random() * width; this.y = Math.random() * height;
+    this.vx = (Math.random() - 0.5) * 0.5; this.vy = (Math.random() - 0.5) * 0.5;
+    this.radius = Math.random() * 1.8 + 0.5; this.alpha = Math.random() * 0.5 + 0.2;
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    if (this.x < 0 || this.x > width) this.vx *= -1;
+    if (this.y < 0 || this.y > height) this.vy *= -1;
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(190, 18, 60, ${this.alpha})`;
+    ctx.fill();
+  }
+}
+for (let i = 0; i < 45; i++) particles.push(new Particle());
 
-        /* NAVIGATION & POPUP TOGGLES */
-        function toggleMenu() { document.getElementById("menuBox").classList.toggle("hidden"); }
-        function toggleHelp() { document.getElementById("helpBox").classList.toggle("hidden"); }
+function animateCanvas() {
+  ctx.clearRect(0, 0, width, height);
+  for (let i = 0; i < particles.length; i++) {
+    particles[i].update(); particles[i].draw();
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 130) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(190, 18, 60, ${0.15 - dist / 1000})`;
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animateCanvas);
+}
+animateCanvas();
 
-        /* RELIABLE FULL SCREEN TOGGLE FUNCTION */
-        let isCustomFullScreen = false;
-        function toggleFullScreen() {
-            const btnText = document.getElementById("fullScreenBtnText");
-            if (!isCustomFullScreen) {
-                // Try Native API first with fallback to CSS Viewport Expansion
-                if (document.documentElement.requestFullscreen) {
-                    document.documentElement.requestFullscreen().catch(() => {
-                        applyContainerFullscreen(true);
-                    });
-                } else {
-                    applyContainerFullscreen(true);
-                }
-                isCustomFullScreen = true;
-                if (btnText) btnText.innerText = "Exit Full Screen";
-                showToast("🖥 Expanded to Full View Mode");
-            } else {
-                if (document.exitFullscreen && document.fullscreenElement) {
-                    document.exitFullscreen().catch(() => {});
-                }
-                applyContainerFullscreen(false);
-                isCustomFullScreen = false;
-                if (btnText) btnText.innerText = "Full Screen";
-                showToast("Restored Normal View");
-            }
-        }
+/* CLOCK */
+function updateClock() {
+  const el = document.getElementById('liveClock');
+  if (el) el.innerText = new Date().toLocaleTimeString();
+}
+setInterval(updateClock, 1000);
+updateClock();
 
-        function applyContainerFullscreen(enable) {
-            if (enable) {
-                document.body.classList.add("fixed", "inset-0", "z-[99999]", "w-screen", "h-screen", "overflow-y-auto");
-            } else {
-                document.body.classList.remove("fixed", "inset-0", "z-[99999]", "w-screen", "h-screen", "overflow-y-auto");
-            }
-        }
+/* PROFILES */
+const profiles = {
+  "12345": {
+    name: "Md ZihadUL Islam",
+    img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300",
+    blood: "A+", phone: "01887039083", father: "Md Jamal Uddin", fphone: "01576760222",
+    address: "Kushtia, Bangladesh", email: "mdzihadul0132@gmail.com"
+  },
+  "01320029": {
+    name: "Emergency User Card",
+    img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=300",
+    blood: "B+", phone: "01700000000", father: "Guardian Record", fphone: "01800000000",
+    address: "Dhaka, Bangladesh", email: "emergency@safewave.org"
+  }
+};
 
-        /* PROFILE UNLOCK HANDLER */
-        function checkCode() {
-            const code = document.getElementById("codeInput").value.trim();
-            if (profiles[code]) {
-                const p = profiles[code];
-                document.getElementById("profileImg").src = p.img;
-                document.getElementById("profileName").innerText = p.name;
-                document.getElementById("blood").innerText = `Blood Group: ${p.blood}`;
-                document.getElementById("phone").innerText = p.phone;
-                document.getElementById("father").innerText = p.father;
-                document.getElementById("fphone").innerText = p.fphone;
-                document.getElementById("address").innerText = p.address;
-                document.getElementById("email").innerText = p.email;
+/* POLICE DATA */
+const data = {
+  "Dhaka": {
+    "Dhaka": [
+      {name: "Dhanmondi Police Station", phone: "02-9123456"},
+      {name: "Mirpur Police Station", phone: "02-9876543"},
+      {name: "Motijheel Police Station", phone: "02-9331234"},
+      {name: "Gulshan Police Station", phone: "02-9884444"},
+      {name: "Uttara Model Police Station", phone: "02-8951234"}
+    ],
+    "Gazipur": [{name: "Gazipur Sadar Police Station", phone: "0921-123456"}],
+    "Narayanganj": [{name: "Narayanganj Police Station", phone: "0671-234567"}]
+  },
+  "Khulna": {
+    "Kushtia": [
+      {name: "Kushtia Police Station", phone: "071-1234567"},
+      {name: "Islamic University Police Station", phone: "071-7654321"}
+    ],
+    "Jhenaidah": [{name: "Jhenaidah Police Station", phone: "0451-987654"}],
+    "Khulna": [
+      {name: "Khulna Sadar Police Station", phone: "041-123456"},
+      {name: "Sonadanga Police Station", phone: "041-654321"}
+    ]
+  },
+  "Rajshahi": {
+    "Rajshahi": [
+      {name: "Rajshahi Sadar Police Station", phone: "0721-123456"},
+      {name: "Motihar Police Station", phone: "0721-654321"}
+    ]
+  },
+  "Chattogram": {
+    "Chattogram": [
+      {name: "Kotwali Police Station", phone: "031-123456"},
+      {name: "Pahartali Police Station", phone: "031-654321"}
+    ],
+    "Cox's Bazar": [{name: "Cox's Bazar Police Station", phone: "0341-123456"}]
+  },
+  "Rangpur": { "Rangpur": [{name: "Rangpur Police Station", phone: "0521-123456"}] },
+  "Barisal": { "Barisal": [{name: "Barisal Police Station", phone: "0431-123456"}] },
+  "Sylhet": { "Sylhet": [{name: "Sylhet Kotwali Police Station", phone: "0821-123456"}] },
+  "Mymensingh": { "Mymensingh": [{name: "Mymensingh Police Station", phone: "091-123456"}] }
+};
 
-                document.getElementById("details").classList.remove("hidden");
-                showToast("🔓 Profile Unlocked Successfully");
-            } else {
-                showToast("❌ Invalid Security Code");
-            }
-        }
+/* FIRE DATA */
+const fireData = {
+  "Dhaka": {
+    "Dhaka": [
+      {name: "Fire Service Central Control Room", phone: "02-9555555"},
+      {name: "Dhaka Central HQ Duty Officer", phone: "01713-038181"},
+      {name: "Siddikbazar Fire Station", phone: "02-9556666"},
+      {name: "Mirpur Fire Station", phone: "02-9002222"}
+    ],
+    "Gazipur": [{name: "Gazipur Fire Station", phone: "0921-61555"}]
+  },
+  "Khulna": {
+    "Kushtia": [
+      {name: "Kushtia Fire Station", phone: "071-7654321"},
+      {name: "Kushtia Emergency Fire Control", phone: "01713-373333"}
+    ],
+    "Khulna": [{name: "Khulna Divisional Fire Office", phone: "041-760333"}]
+  },
+  "Chattogram": { "Chattogram": [{name: "Agrabad Central Fire Station", phone: "031-716333"}] },
+  "Rajshahi": { "Rajshahi": [{name: "Rajshahi Central Fire Station", phone: "0721-772222"}] }
+};
 
-        function closeProfile() {
-            document.getElementById("details").classList.add("hidden");
-            document.getElementById("codeInput").value = "";
-        }
+/* FIRE DROPDOWNS */
+function loadFireDistricts() {
+  const division = document.getElementById("fireDivisionSelect").value;
+  const districtSelect = document.getElementById("fireDistrictSelect");
+  districtSelect.innerHTML = "<option value=''>Select District</option>";
+  if (fireData[division]) {
+    Object.keys(fireData[division]).forEach(d => { districtSelect.innerHTML += `<option value="${d}">${d}</option>`; });
+  }
+  document.getElementById("fireStationList").innerHTML = `<div class="text-center py-6 text-slate-500 text-xs">Select District to view stations.</div>`;
+}
 
-        /* FAKE CALL SIMULATION HANDLERS */
-        function triggerFakeCall() {
-            document.getElementById("fakeCallModal").classList.remove("hidden");
-        }
-        function declineFakeCall() {
-            document.getElementById("fakeCallModal").classList.add("hidden");
-            showToast("Call ended.");
-        }
-        function acceptFakeCall() {
-            document.getElementById("fakeCallModal").classList.add("hidden");
-            showToast("Connected to Fake Call. Speak vehicle details loudly!");
-        }
+function loadFireStations() {
+  const division = document.getElementById("fireDivisionSelect").value;
+  const district = document.getElementById("fireDistrictSelect").value;
+  const list = document.getElementById("fireStationList");
+  list.innerHTML = "";
+  if (fireData[division] && fireData[division][district]) {
+    fireData[division][district].forEach(s => {
+      list.innerHTML += `
+        <div class="p-2.5 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between text-xs">
+          <div>
+            <h5 class="font-semibold text-white">${s.name}</h5>
+            <p class="text-slate-400 text-[10px]">Fire Emergency</p>
+          </div>
+          <a href="tel:${s.phone}" class="bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 font-mono font-bold px-2.5 py-1 rounded-lg border border-amber-500/30 flex items-center gap-1 transition">
+            <i data-lucide="phone-call" class="w-3 h-3"></i> ${s.phone}
+          </a>
+        </div>`;
+    });
+    if (window.lucide) lucide.createIcons();
+  }
+}
 
-        /* DANGER VS DEFENSE VECTOR SCENE TOGGLER */
-        let sceneMode = 'danger';
-        function toggleVisualScene() {
-            const svg = document.getElementById('safetySvg');
-            const title = document.getElementById('artTitle');
-            const caption = document.getElementById('artCaption');
+/* POLICE DROPDOWNS */
+function loadDistricts() {
+  const division = document.getElementById("divisionSelect").value;
+  const districtSelect = document.getElementById("districtSelect");
+  districtSelect.innerHTML = "<option value=''>Select District</option>";
+  if (data[division]) {
+    Object.keys(data[division]).forEach(d => { districtSelect.innerHTML += `<option value="${d}">${d}</option>`; });
+  }
+  document.getElementById("stationList").innerHTML = `<div class="text-center py-6 text-slate-500 text-xs">Select District to view stations.</div>`;
+}
 
-            if (sceneMode === 'danger') {
-                sceneMode = 'defense';
-                title.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> Defense Action Scene`;
-                title.className = "text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2";
-                caption.innerHTML = `<span class="text-emerald-400 font-bold">Empowerment:</span> Tactical Counter-Strike Active`;
-                svg.innerHTML = `
-                    <circle cx="100" cy="80" r="45" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="6 4" class="animate-spin-slow" />
-                    <path d="M100 20 L135 45 V90 Q100 135 100 145 Q100 135 65 90 V45 Z" fill="#047857" opacity="0.4" />
-                    <path d="M100 25 L130 48 V88 Q100 128 100 138 Q100 128 70 88 V48 Z" stroke="#34d399" stroke-width="3" fill="none" />
-                    <circle cx="100" cy="70" r="16" fill="#1e293b" stroke="#34d399" stroke-width="2" />
-                    <path d="M92 68 L98 74 L110 62" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                `;
-            } else {
-                sceneMode = 'danger';
-                title.innerHTML = `<i data-lucide="shield-alert" class="w-4 h-4 text-brand-500 animate-pulse"></i> Danger Alert Scene`;
-                title.className = "text-xs font-bold text-brand-400 uppercase tracking-wider flex items-center gap-2";
-                caption.innerHTML = `<span class="text-brand-400 font-bold">Threat Alert:</span> Stand Strong & Sound Alarm`;
-                svg.innerHTML = `
-                    <path d="M20 40 Q40 20 60 50 T30 90" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.5" class="animate-pulse" />
-                    <path d="M180 30 Q160 10 140 40 T170 80" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.5" class="animate-pulse" />
-                    <circle cx="100" cy="65" r="28" fill="#1e293b" stroke="#f43f5e" stroke-width="2" />
-                    <path d="M72 65 Q70 35 100 35 Q130 35 128 65 Q125 90 98 90 Q74 90 72 65 Z" fill="#0f172a" />
-                    <ellipse cx="88" cy="62" rx="3.5" ry="5" fill="#38bdf8" class="animate-pulse" />
-                    <ellipse cx="112" cy="62" rx="3.5" ry="5" fill="#38bdf8" class="animate-pulse" />
-                    <rect x="80" y="76" width="40" height="7" rx="3.5" fill="#e11d48" opacity="0.9" />
-                    <path d="M100 10 L140 32 V70 Q100 120 100 145 Q100 120 60 70 V32 Z" fill="url(#shieldGlow)" stroke="#fb7185" stroke-width="2.5" opacity="0.85" />
-                `;
-            }
-            if (window.lucide) lucide.createIcons();
-        }
+function loadStations() {
+  const division = document.getElementById("divisionSelect").value;
+  const district = document.getElementById("districtSelect").value;
+  const list = document.getElementById("stationList");
+  list.innerHTML = "";
+  if (data[division] && data[division][district]) {
+    data[division][district].forEach(s => {
+      list.innerHTML += `
+        <div class="p-2.5 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between text-xs">
+          <div>
+            <h5 class="font-semibold text-white">${s.name}</h5>
+            <p class="text-slate-400 text-[10px]">Police Station</p>
+          </div>
+          <a href="tel:${s.phone}" class="bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 font-mono font-bold px-2.5 py-1 rounded-lg border border-blue-500/30 flex items-center gap-1 transition">
+            <i data-lucide="phone-call" class="w-3 h-3"></i> ${s.phone}
+          </a>
+        </div>`;
+    });
+    if (window.lucide) lucide.createIcons();
+  }
+}
 
-        /* MODAL HANDLERS */
-        function showPoliceModal() { document.getElementById("policeModal").classList.remove("hidden"); }
-        function showFireModal() { document.getElementById("fireModal").classList.remove("hidden"); }
-        function showComplainModal() { document.getElementById("complainModal").classList.remove("hidden"); }
-        function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+/* MENUS */
+function toggleMenu() { document.getElementById("menuBox").classList.toggle("hidden"); }
+function toggleHelp() { document.getElementById("helpBox").classList.toggle("hidden"); }
 
-        /* FULL PAGE DRAWERS */
-        function openSelfDefence() { document.getElementById("selfDefencePage").classList.remove("hidden"); }
-        function closeSelfDefence() { document.getElementById("selfDefencePage").classList.add("hidden"); }
-        function openProduct() { document.getElementById("productPage").classList.remove("hidden"); }
-        function closeProduct() { document.getElementById("productPage").classList.add("hidden"); }
+/* FULL SCREEN */
+let isCustomFullScreen = false;
+function toggleFullScreen() {
+  const btnText = document.getElementById("fullScreenBtnText");
+  if (!isCustomFullScreen) {
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => { applyContainerFullscreen(true); });
+    } else {
+      applyContainerFullscreen(true);
+    }
+    isCustomFullScreen = true;
+    if (btnText) btnText.innerText = "Exit Full Screen";
+    showToast("🖥 Expanded to Full View Mode");
+  } else {
+    if (document.exitFullscreen && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    applyContainerFullscreen(false);
+    isCustomFullScreen = false;
+    if (btnText) btnText.innerText = "Full Screen";
+    showToast("Restored Normal View");
+  }
+}
+function applyContainerFullscreen(enable) {
+  const cls = ["fixed", "inset-0", "z-[99999]", "w-screen", "h-screen", "overflow-y-auto"];
+  cls.forEach(c => document.body.classList[enable ? "add" : "remove"](c));
+}
 
-        /* PANIC SIREN ACTION */
-        function triggerPanicSiren() {
-            showToast("🚨 PANIC SIREN SOUND ACTIVATED!");
-            try {
-                const ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctxAudio.createOscillator();
-                const gain = ctxAudio.createGain();
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(880, ctxAudio.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(440, ctxAudio.currentTime + 0.8);
-                osc.connect(gain);
-                gain.connect(ctxAudio.destination);
-                osc.start();
-                osc.stop(ctxAudio.currentTime + 1.2);
-            } catch (e) {
-                console.log(e);
-            }
-        }
+/* PROFILE UNLOCK */
+function checkCode() {
+  const code = document.getElementById("codeInput").value.trim();
+  if (profiles[code]) {
+    const p = profiles[code];
+    document.getElementById("profileImg").src = p.img;
+    document.getElementById("profileName").innerText = p.name;
+    document.getElementById("blood").innerText = `Blood Group: ${p.blood}`;
+    document.getElementById("phone").innerText = p.phone;
+    document.getElementById("father").innerText = p.father;
+    document.getElementById("fphone").innerText = p.fphone;
+    document.getElementById("address").innerText = p.address;
+    document.getElementById("email").innerText = p.email;
+    document.getElementById("details").classList.remove("hidden");
+    showToast("🔓 Profile Unlocked Successfully");
+  } else {
+    showToast("❌ Invalid Security Code");
+  }
+}
+function closeProfile() {
+  document.getElementById("details").classList.add("hidden");
+  document.getElementById("codeInput").value = "";
+}
 
-        /* GPS SHARE ACTION */
-        function shareLiveLocation() {
-            showToast("📍 Coordinates Copied & Shared!");
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText("Emergency GPS: Lat 23.8103 N, Lng 90.4125 E");
-            }
-        }
+/* FAKE CALL */
+function triggerFakeCall() { document.getElementById("fakeCallModal").classList.remove("hidden"); }
+function declineFakeCall() { document.getElementById("fakeCallModal").classList.add("hidden"); showToast("Call ended."); }
+function acceptFakeCall() {
+  document.getElementById("fakeCallModal").classList.add("hidden");
+  showToast("Connected to Fake Call. Speak vehicle details loudly!");
+}
 
-        /* EMAILJS COMPLAINT HANDLER */
-        const formEl = document.getElementById("complainForm");
-        if (formEl) {
-            formEl.addEventListener("submit", function(event) {
-                event.preventDefault();
-                if (window.emailjs) {
-                    emailjs.sendForm("service_nm9y9wq", "template_reuvv8q", this)
-                    .then(function() {
-                        showToast("✅ Emergency Alert Sent!");
-                        closeModal('complainModal');
-                    }, function(error) {
-                        showToast("❌ Alert sending failed.");
-                    });
-                } else {
-                    showToast("✅ Alert Form Submitted Successfully!");
-                    closeModal('complainModal');
-                }
-            });
-        }
+/* SCENE TOGGLE */
+let sceneMode = 'danger';
+function toggleVisualScene() {
+  const svg = document.getElementById('safetySvg');
+  const title = document.getElementById('artTitle');
+  const caption = document.getElementById('artCaption');
+  if (sceneMode === 'danger') {
+    sceneMode = 'defense';
+    title.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> Defense Action Scene`;
+    title.className = "text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2";
+    caption.innerHTML = `<span class="text-emerald-400 font-bold">Empowerment:</span> Tactical Counter-Strike Active`;
+    svg.innerHTML = `
+      <circle cx="100" cy="80" r="45" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="6 4" class="animate-spin-slow" />
+      <path d="M100 20 L135 45 V90 Q100 135 100 145 Q100 135 65 90 V45 Z" fill="#047857" opacity="0.4" />
+      <path d="M100 25 L130 48 V88 Q100 128 100 138 Q100 128 70 88 V48 Z" stroke="#34d399" stroke-width="3" fill="none" />
+      <circle cx="100" cy="70" r="16" fill="#1e293b" stroke="#34d399" stroke-width="2" />
+      <path d="M92 68 L98 74 L110 62" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />`;
+  } else {
+    sceneMode = 'danger';
+    title.innerHTML = `<i data-lucide="shield-alert" class="w-4 h-4 text-brand-500 animate-pulse"></i> Danger Alert Scene`;
+    title.className = "text-xs font-bold text-brand-400 uppercase tracking-wider flex items-center gap-2";
+    caption.innerHTML = `<span class="text-brand-400 font-bold">Threat Alert:</span> Stand Strong & Sound Alarm`;
+    svg.innerHTML = `
+      <path d="M20 40 Q40 20 60 50 T30 90" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.5" class="animate-pulse" />
+      <path d="M180 30 Q160 10 140 40 T170 80" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.5" class="animate-pulse" />
+      <circle cx="100" cy="65" r="28" fill="#1e293b" stroke="#f43f5e" stroke-width="2" />
+      <path d="M72 65 Q70 35 100 35 Q130 35 128 65 Q125 90 98 90 Q74 90 72 65 Z" fill="#0f172a" />
+      <ellipse cx="88" cy="62" rx="3.5" ry="5" fill="#38bdf8" class="animate-pulse" />
+      <ellipse cx="112" cy="62" rx="3.5" ry="5" fill="#38bdf8" class="animate-pulse" />
+      <rect x="80" y="76" width="40" height="7" rx="3.5" fill="#e11d48" opacity="0.9" />
+      <path d="M100 10 L140 32 V70 Q100 120 100 145 Q100 120 60 70 V32 Z" fill="url(#shieldGlow)" stroke="#fb7185" stroke-width="2.5" opacity="0.85" />`;
+  }
+  if (window.lucide) lucide.createIcons();
+}
 
-        /* PRODUCT ORDER HANDLER */
-        function buyProduct(title, price) {
-            showToast(`🛍 Order initiated for ${title} (${price}৳)`);
-        }
+/* MODALS & DRAWERS */
+function showPoliceModal() { document.getElementById("policeModal").classList.remove("hidden"); }
+function showFireModal() { document.getElementById("fireModal").classList.remove("hidden"); }
+function showComplainModal() { document.getElementById("complainModal").classList.remove("hidden"); }
+function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+function openSelfDefence() { document.getElementById("selfDefencePage").classList.remove("hidden"); }
+function closeSelfDefence() { document.getElementById("selfDefencePage").classList.add("hidden"); }
+function openProduct() { document.getElementById("productPage").classList.remove("hidden"); }
+function closeProduct() { document.getElementById("productPage").classList.add("hidden"); }
 
-        /* TOAST NOTIFICATION HANDLER */
-        function showToast(message) {
-            const toast = document.getElementById("toastBox");
-            if (!toast) return;
-            toast.innerHTML = `
-                <div class="glass-panel text-white border border-white/20 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2 text-xs font-semibold">
-                    <span>${message}</span>
-                </div>
-            `;
-            toast.classList.remove("translate-y-20", "opacity-0");
-            setTimeout(() => {
-                toast.classList.add("translate-y-20", "opacity-0");
-            }, 3000);
-        }
-    </script>
+/* PANIC SIREN */
+function triggerPanicSiren() {
+  showToast("🚨 PANIC SIREN SOUND ACTIVATED!");
+  try {
+    const a = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = a.createOscillator(), gain = a.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(880, a.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(440, a.currentTime + 0.8);
+    osc.connect(gain); gain.connect(a.destination);
+    osc.start(); osc.stop(a.currentTime + 1.2);
+  } catch (e) { console.log(e); }
+}
+
+/* GPS SHARE */
+function shareLiveLocation() {
+  showToast("📍 Coordinates Copied & Shared!");
+  if (navigator.clipboard) navigator.clipboard.writeText("Emergency GPS: Lat 23.8103 N, Lng 90.4125 E");
+}
+
+/* COMPLAINT FORM */
+const formEl = document.getElementById("complainForm");
+if (formEl) {
+  formEl.addEventListener("submit", function(event) {
+    event.preventDefault();
+    if (window.emailjs) {
+      emailjs.sendForm("service_nm9y9wq", "template_reuvv8q", this).then(function() {
+        showToast("✅ Emergency Alert Sent!");
+        closeModal('complainModal');
+      }, function() {
+        showToast("❌ Alert sending failed.");
+      });
+    } else {
+      showToast("✅ Alert Form Submitted Successfully!");
+      closeModal('complainModal');
+    }
+  });
+}
+
+/* PRODUCT ORDER */
+function buyProduct(title, price) { showToast(`🛍 Order initiated for ${title} (${price}৳)`); }
+
+/* TOAST */
+function showToast(message) {
+  const toast = document.getElementById("toastBox");
+  if (!toast) return;
+  toast.innerHTML = `<div class="glass-panel text-white border border-white/20 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2 text-xs font-semibold"><span>${message}</span></div>`;
+  toast.classList.remove("translate-y-20", "opacity-0");
+  setTimeout(() => { toast.classList.add("translate-y-20", "opacity-0"); }, 3000);
+}
+</script>
 </body>
 </html>
