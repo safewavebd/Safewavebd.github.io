@@ -204,7 +204,7 @@ input[type="file"]::file-selector-button { color:#be123c !important; }
         <span class="text-[10px] bg-indigo-500/20 text-indigo-300 font-extrabold px-2 py-0.5 rounded-full border border-indigo-500/30">TACTIC</span>
       </div>
       <p class="text-[11px] text-slate-300 leading-relaxed">Simulate an urgent incoming call from "Father" to escape uncomfortable or dangerous situations safely.</p>
-      <button onclick="triggerFakeCall()" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2">
+      <button onclick="triggerCall()" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2">
         <i data-lucide="phone" class="w-4 h-4 animate-bounce"></i> Trigger  Incoming Call
       </button>
     </div>
@@ -659,10 +659,10 @@ updateClock();
 /* PROFILES */
 const profiles = {
   "12345": {
-    name: "Md ZihadUL Islam",
+    name: "Mst. Nadia Jahan",
     img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300",
-    blood: "A+", phone: "01887039083", father: "Md Jamal Uddin", fphone: "01576760222",
-    address: "Kushtia, Bangladesh", email: "mdzihadul0132@gmail.com"
+    blood: "A+", phone: "01887039083", father: "Md Abdullah", fphone: "01576760222",
+    address: "Dhaka, Bangladesh", email: "jahannadia4@gmail.com"
   },
   "01320029": {
     name: "Emergency User Card",
@@ -862,7 +862,7 @@ function triggerFakeCall() { document.getElementById("fakeCallModal").classList.
 function declineFakeCall() { document.getElementById("fakeCallModal").classList.add("hidden"); showToast("Call ended."); }
 function acceptFakeCall() {
   document.getElementById("fakeCallModal").classList.add("hidden");
-  showToast("Connected to Fake Call. Speak vehicle details loudly!");
+  showToast("Connected to Call. Speak vehicle details loudly!");
 }
 
 /* SCENE TOGGLE */
